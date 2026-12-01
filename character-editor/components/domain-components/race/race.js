@@ -134,6 +134,12 @@ class DomainRaceModel {
         return options;
     }
 
+    getRaceOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getRaceSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     async updateRaceSelection(selectionModelName, selectedOptions) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
@@ -249,6 +255,12 @@ class DomainRaceModel {
         return options;
     }
 
+    getSubRaceOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getSubRaceSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     async updateSubRaceSelection(selectionModelName, selectedOptions) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
@@ -281,6 +293,7 @@ class DomainRaceModel {
                     raceSelections = race.getSelections(character);
                     for (const raceSelection of raceSelections) {
                         raceSelection.getOptions = this.getRaceSelectionOptions;
+                        raceSelection.getOptionDetail = this.getRaceOptionHtml;
                         raceSelection.updateSelection = this.updateRaceSelection;
                     }
                 }
@@ -319,6 +332,7 @@ class DomainRaceModel {
                     subRaceSelections = subRace.getSelections(character);
                     for (const subRaceSelection of subRaceSelections) {
                         subRaceSelection.getOptions = this.getSubRaceSelectionOptions;
+                        subRaceSelection.getOptionDetail = this.getSubRaceOptionHtml;
                         subRaceSelection.updateSelection = this.updateSubRaceSelection;
                     }
                 }

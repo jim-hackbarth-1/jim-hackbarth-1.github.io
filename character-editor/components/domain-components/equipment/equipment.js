@@ -229,6 +229,7 @@ class DomainEquipmentModel {
                 for (const selection of selections) {
                     selection.name = `inventory-${i}:${selection.name}`;
                     selection.getOptions = this.getEquipmentSelectionOptions;
+                    selection.getOptionDetail = this.getEquipmentOptionHtml;
                     selection.updateSelection = this.updateEquipmentSelection;
                 }
             }
@@ -388,6 +389,12 @@ class DomainEquipmentModel {
             options = item.getSelectionOptions(character, index, modelName, sources);
         }
         return options;
+    }
+
+    getEquipmentOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getEquipmentSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
     }
 
     async updateEquipmentSelection(selectionModelName, selectedOptions) {

@@ -37,7 +37,7 @@ export class DruidCircleOfTheLand {
             let spells = [...sources.find(s => s.name == "spells").options];
             spells = spells.filter(s => s.classes.includes("druid") && Number(s.level) == 0);
             const selectedValues = character.selections.find(s => s.name == selectionName)?.values ?? [];
-            options = character.getSelectionOptions(spells, selectedValues, [], "Cantrip (choose 1) ...");
+            options = character.getSelectionOptions(spells, selectedValues, [], "Cantrip (choose 1) ...", true);
         }
         return options;
     }

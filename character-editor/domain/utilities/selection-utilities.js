@@ -25,16 +25,18 @@ export class SelectionUtilities {
             const isSelected = selectedValues.some(sv => sv.value == sourceItem.name);
             const isDisabled = sourceItemsSelectedElsewhere.some(sise => sise == sourceItem.name || sise.value == sourceItem.name);
             const disabledReason = isDisabled ? `Disabled: ${sourceItem.title} granted by other feature` : "";
+            const hasOptionDetail = hasDetail && (sourceItem.html || sourceItem.htmlPath);
             options.push({
                 value: sourceItem.name,
                 text: sourceItem.title,
                 noteText: sourceItem.source?.title,
-                hasDetail: hasDetail ?? false,
+                hasDetail: hasOptionDetail,
                 isSelected: isSelected,
                 isDisabled: isDisabled,
                 disabledReason: disabledReason,
                 source: sourceItem.source?.name,
-                data: sourceItem.data
+                data: sourceItem.data,
+                html: sourceItem.html
             });
         }
         options = SelectionUtilities.#sortOptions(options, "text");

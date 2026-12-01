@@ -53,6 +53,10 @@ export class Barbarian {
         return 3;
     }
 
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
+    }
+
     static getSelections(character, classIndex) {
         const selections = [];
         const level = Number(character.classes.find(c => c.value == "barbarian").level);

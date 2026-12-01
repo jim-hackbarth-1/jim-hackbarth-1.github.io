@@ -35,14 +35,14 @@ export class ElfHigh {
                 .filter(m => m.target == "language" && !selectedValues.some(sv => sv.value == m.value?.value))
                 .map(m => m.value);
             options = character.getSelectionOptions(
-                languages, selectedValues, selectedElsewhere, "Language (choose 1) ...");
+                languages, selectedValues, selectedElsewhere, "Language (choose 1) ...", true);
         }
         if (selectionName == `${ElfHigh.name}-cantrip`) {
             let spells = [...sources.find(s => s.name == "spells").options];
             spells = spells.filter(s => s.classes.includes("wizard") && Number(s.level) == 0);
             const selectedValues = character.selections.find(s => s.name == selectionName)?.values ?? [];
             options = character.getSelectionOptions(
-                spells, selectedValues, [], "Cantrip (choose 1) ...");
+                spells, selectedValues, [], "Cantrip (choose 1) ...", true);
         }
         return options;
     }

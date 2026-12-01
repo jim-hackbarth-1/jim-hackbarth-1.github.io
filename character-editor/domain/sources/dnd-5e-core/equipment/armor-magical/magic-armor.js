@@ -36,7 +36,7 @@ export class MagicArmor {
             armor = armor.filter(a => !a.properties.some(p => p.name == "armor-name" && p.value == "shield"));
             const selectedValues = item.selections.find(s => s.name == selectionName)?.values ?? [];
             options = character.getSelectionOptions(
-                armor, selectedValues, [], "Armor (choose 1) ...");
+                armor, selectedValues, [], "Armor (choose 1) ...", true);
         }
         if (selectionName == "bonus") {
             const bonuses = [

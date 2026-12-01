@@ -187,6 +187,10 @@ export class FeatureUtilities {
             if (attackAbilityModifier > 0) {
                 offHandDamageModifier -= attackAbilityModifier;
             }
+            const hasOffHandAbilityModifierDamage = character.modifiers.some(m => m.target == "off-hand-ability-modifier-damage");
+            if (hasOffHandAbilityModifierDamage) {
+                offHandDamageModifier += attackAbilityModifier
+            }
             if (damageType) {
                 offHandDescriptions.push(this.#getDamageDescription(character, damageDice, offHandDamageModifier, damageType, inventoryIndex, weapon));
             }

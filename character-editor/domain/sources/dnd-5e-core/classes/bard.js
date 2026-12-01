@@ -50,6 +50,10 @@ export class Bard {
         return "Bard College";
     }
 
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
+    }
+
     static get subClassLevel() {
         return 3;
     }

@@ -277,6 +277,12 @@ export class DomainClassAndLevelModel {
         return options;
     }
 
+    getClassOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getClassSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     async updateClassSelection(selectionModelName, selectedOptions) {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("class-", ""));
@@ -411,6 +417,12 @@ export class DomainClassAndLevelModel {
         return options;
     }
 
+    getSubClassOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getSubClassSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     async updateSubClassSelection(selectionModelName, selectedOptions) {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("sub-class-", ""));
@@ -459,6 +471,7 @@ export class DomainClassAndLevelModel {
                         for (const classSelection of characterClassSelections) {
                             classSelection.name = `class-${i}:${classSelection.name}`;
                             classSelection.getOptions = this.getClassSelectionOptions;
+                            classSelection.getOptionDetail = this.getClassOptionHtml;
                             classSelection.updateSelection = this.updateClassSelection;
                             classSelections.push(classSelection);
                         }
@@ -524,6 +537,7 @@ export class DomainClassAndLevelModel {
                         for (const subClassSelection of characterClassSubClassSelections) {
                             subClassSelection.name = `sub-class-${i}:${subClassSelection.name}`;
                             subClassSelection.getOptions = this.getSubClassSelectionOptions;
+                            subClassSelection.getOptionDetail = this.getSubClassOptionHtml;
                             subClassSelection.updateSelection = this.updateSubClassSelection;
                             subClassSelections.push(subClassSelection);
                         }
@@ -540,8 +554,9 @@ export class DomainClassAndLevelModel {
         if (!this.#levelBoons) {
             const levelBoons = [];
             const character = DomainClassAndLevelModel.#character;
-            const levelFilter = [4, 8, 12, 16, 19];
             for (let i = 0; i < character.classes.length; i++) {
+                const cls = Sources.getClasses(character.sources).find(c => c.name == character.classes[i].value);
+                let levelFilter = cls?.abilityScoreImprovementLevels ?? [];
                 const classLevelBoons = character.classes[i].levelBoons.filter(lb => levelFilter.includes(lb.level));
                 for (const classLevelBoon of classLevelBoons) {
                     levelBoons.push({

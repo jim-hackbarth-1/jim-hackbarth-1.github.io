@@ -796,8 +796,7 @@ class PrintViewModel {
                     ${spellInfoHtml}
                     ${sourceHtml}
                     ${attacksHtml}
-                    <div class="content">
-                        
+                    <div class="content">              
                         ${feature.html}
                     </div>
                 </div>

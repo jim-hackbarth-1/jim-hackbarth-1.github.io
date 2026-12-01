@@ -17,6 +17,16 @@ export class Rogue {
         return 8;
     }
 
+    static get startingEquipment() {
+        return `
+            
+        `;
+    }
+
+    static get startingGold() {
+        return "4d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const dexterity = Number(character.getAbilityScore("dexterity"));
         if (dexterity >= 13) {
@@ -33,6 +43,10 @@ export class Rogue {
 
     static get subClassTitle() {
         return "Roguish Archetype";
+    }
+
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 10, 12, 16, 19];
     }
 
     static get subClassLevel() {

@@ -17,6 +17,16 @@ export class Wizard {
         return 6;
     }
 
+    static get startingEquipment() {
+        return `
+            
+        `;
+    }
+
+    static get startingGold() {
+        return "4d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const intelligence = Number(character.getAbilityScore("intelligence"));
         if (intelligence >= 13) {
@@ -37,6 +47,10 @@ export class Wizard {
 
     static get subClassLevel() {
         return 2;
+    }
+
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
     }
 
     static getSelections(character, classIndex) {

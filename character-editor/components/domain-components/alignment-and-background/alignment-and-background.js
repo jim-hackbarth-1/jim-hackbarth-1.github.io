@@ -443,6 +443,12 @@ class DomainAlignmentAndBackgroundModel {
         return options;
     }
 
+    getBackgroundOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getBackgroundSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     async updateBackgroundSelection(selectionModelName, selectedOptions) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
@@ -539,6 +545,7 @@ class DomainAlignmentAndBackgroundModel {
                     backgroundSelections = background.getSelections(character);
                     for (const backgroundSelection of backgroundSelections) {
                         backgroundSelection.getOptions = this.getBackgroundSelectionOptions;
+                        backgroundSelection.getOptionDetail = this.getBackgroundOptionHtml;
                         backgroundSelection.updateSelection = this.updateBackgroundSelection;
                     }
                 }

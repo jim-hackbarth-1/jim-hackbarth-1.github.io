@@ -87,7 +87,7 @@ export class Acolyte {
                 .filter(m => m.target == "language" && !selectedValues.some(sv => sv.value == m.value?.value))
                 .map(m => m.value);
             options = character.getSelectionOptions(
-                languages, selectedValues, selectedElsewhere, "Languages (choose 2) ...");
+                languages, selectedValues, selectedElsewhere, "Languages (choose 2) ...", true);
         }
         return options;
     }

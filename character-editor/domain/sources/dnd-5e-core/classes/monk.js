@@ -17,6 +17,16 @@ export class Monk {
         return 8;
     }
 
+    static get startingEquipment() {
+        return `
+            
+        `;
+    }
+
+    static get startingGold() {
+        return "5d4";
+    }
+
     static getMulticlassEligibility(character) {
         const dexterity = Number(character.getAbilityScore("dexterity"));
         const wisdom = Number(character.getAbilityScore("wisdom"));
@@ -38,6 +48,10 @@ export class Monk {
 
     static get subClassLevel() {
         return 3;
+    }
+
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
     }
 
     static getSelections(character, classIndex) {

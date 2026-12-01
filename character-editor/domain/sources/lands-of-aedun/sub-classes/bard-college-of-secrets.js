@@ -40,7 +40,7 @@ export class BardCollegeOfSecrets {
                 .filter(m => m.target == "language" && !selectedValues.some(sv => sv.value == m.value?.value))
                 .map(m => m.value);
             options = character.getSelectionOptions(
-                languages, selectedValues, selectedElsewhere, `${BardCollegeOfSecrets.title} - Languages (choose 3) ...`);
+                languages, selectedValues, selectedElsewhere, `${BardCollegeOfSecrets.title} - Languages (choose 3) ...`, true);
         }
         return options;
     }

@@ -17,6 +17,22 @@ export class Cleric {
         return 8;
     }
 
+    static get startingEquipment() {
+        return `
+            <ul>
+                <li>(a) a mace or (b) a warhammer (if proficient)</li>
+                <li>(a) scale mail, (b) leather armor, or (c) chain mail (if proficient)</li>
+                <li>(a) a light crossbow and 20 bolts or (b) any simple weapon</li>
+                <li>(a) a priest’s pack or (b) an explorer’s pack</li>
+                <li>A shield and a holy symbol</li>
+            </ul>
+        `;
+    }
+
+    static get startingGold() {
+        return "5d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const wisdom = Number(character.getAbilityScore("wisdom"));
         if (wisdom >= 13) {
@@ -39,10 +55,14 @@ export class Cleric {
         return 1;
     }
 
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
+    }
+
     static getSelections(character, classIndex) {
         let selections = [];
         const level = Number(character.classes.find(c => c.value == Cleric.name).level);
-        if (level >= 1) {
+        if (character.classes[0].value == Cleric.name && level >= 1) {
             selections.push(character.getSelection(
                 character.selections, `${Cleric.name}-skills`, "Skills", 2, [{ name: "skills" }]));
         }

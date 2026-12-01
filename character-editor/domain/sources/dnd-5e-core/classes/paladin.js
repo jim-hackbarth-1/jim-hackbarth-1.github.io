@@ -17,6 +17,16 @@ export class Paladin {
         return 10;
     }
 
+    static get startingEquipment() {
+        return `
+            
+        `;
+    }
+
+    static get startingGold() {
+        return "5d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const strength = Number(character.getAbilityScore("strength"));
         const charisma = Number(character.getAbilityScore("charisma"));
@@ -38,6 +48,10 @@ export class Paladin {
 
     static get subClassLevel() {
         return 3;
+    }
+
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
     }
 
     static getSelections(character, classIndex) {

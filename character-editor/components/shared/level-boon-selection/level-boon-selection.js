@@ -261,6 +261,12 @@ class LevelBoonSelectionModel {
         return options;
     }
 
+    getFeatOptionHtml = async (selectionModelName, optionValue, sources) => {
+        const options = this.getFeatSelectionOptions(selectionModelName, sources);
+        const option = options.find(o => o.value == optionValue);
+        return option.html ?? "[no detail available]";
+    }
+
     updateFeatSelection = async (selectionModelName, selectedOptions) => {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
@@ -311,6 +317,7 @@ class LevelBoonSelectionModel {
                     featSelections = feat.getSelections(character, this.#selectionModel.classIndex, this.#selectionModel.level);
                     for (const featSelection of featSelections) {
                         featSelection.getOptions = this.getFeatSelectionOptions;
+                        featSelection.getOptionDetail = this.getFeatOptionHtml;
                         featSelection.updateSelection = this.updateFeatSelection;
                     }
                 }

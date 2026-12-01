@@ -94,7 +94,7 @@ export class Hermit {
                 .filter(m => m.target == "language" && !selectedValues.some(sv => sv.value == m.value?.value))
                 .map(m => m.value);
             options = character.getSelectionOptions(
-                languages, selectedValues, selectedElsewhere, "Language (choose 1) ...");
+                languages, selectedValues, selectedElsewhere, "Language (choose 1) ...", true);
         }
         return options;
     }

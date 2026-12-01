@@ -987,11 +987,15 @@ export class DnD5ESource {
     }
 
     static getSpellHtml(spell, content) {
+        let spellProperties = `Level ${spell.level} ${spell.school}`;
+        if (spell.level == 0) {
+            spellProperties = `${spell.school} cantrip`;
+        }
         return `
             <div class="dnd-5e-content">
                 <link rel="stylesheet" type="text/css" href="./domain/sources/dnd-5e-core/dnd-5e-core.css">
                 <h3>${spell.title}</h3>
-                <div class="spell-properties">${spell.school} cantrip</div>
+                <div class="spell-properties">${spellProperties}</div>
                 <div><b>Casting Time: </b>${spell.castingTime}</div>
                 <div><b>Range: </b>${spell.range}</div>
                 <div><b>Components: </b>${spell.components}</div>

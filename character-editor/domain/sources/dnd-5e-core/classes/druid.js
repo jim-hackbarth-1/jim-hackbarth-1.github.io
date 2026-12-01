@@ -17,6 +17,22 @@ export class Druid {
         return 8;
     }
 
+    static get startingEquipment() {
+        return `
+            <ul>
+                <li>(a) a wooden shield or (b) any simple weapon</li>
+                <li>(a) a scimitar or (b) any simple melee weapon</li>
+                <li>Leather armor</li>
+                <li>An explorer's pack</li>
+                <li>A druidic focus</li>
+            </ul>
+        `;
+    }
+
+    static get startingGold() {
+        return "2d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const wisdom = Number(character.getAbilityScore("wisdom"));
         if (wisdom >= 13) {
@@ -39,10 +55,14 @@ export class Druid {
         return 2;
     }
 
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
+    }
+
     static getSelections(character, classIndex) {
         let selections = [];
         const level = Number(character.classes.find(c => c.value == Druid.name).level);
-        if (level >= 1) {
+        if (character.classes[0].value == Druid.name && level >= 1) {
             selections.push(character.getSelection(
                 character.selections, `${Druid.name}-skills`, "Skills", 2, [{ name: "skills" }]));
         }
@@ -67,7 +87,7 @@ export class Druid {
                 `${Druid.name}-level-${i}-spells`,
                 `${Druid.name}-level-${i}-replaced-spell`,
                 `${Druid.name}-level-${i}-replacement-spell`
-            ]
+            ];
             if (selectionNames.includes(selectionName)) {
                 const cantripCount = Druid.#getCantripCount(i);
                 const spellCount = Druid.#getSpellCount(i);

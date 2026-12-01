@@ -35,7 +35,7 @@ export class ClericKnowledgeDomain {
                 .filter(m => m.target == "language" && !selectedValues.some(sv => sv.value == m.value?.value))
                 .map(m => m.value);
             options = character.getSelectionOptions(
-                languages, selectedValues, selectedElsewhere, `${ClericKnowledgeDomain.title} - Languages (choose 2) ...`);
+                languages, selectedValues, selectedElsewhere, `${ClericKnowledgeDomain.title} - Languages (choose 2) ...`, true);
         }
         if (selectionName == `${ClericKnowledgeDomain.name}-skills`) {
             const knowledgeSkills = ["arcana", "history", "nature", "religion"];

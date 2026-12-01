@@ -50,7 +50,7 @@ export class ClericNatureDomain {
             spells = spells.filter(s => s.classes.includes("druid") && Number(s.level) == 0);
             const selectedValues = character.selections.find(s => s.name == selectionName)?.values ?? [];
             options = character.getSelectionOptions(
-                spells, selectedValues, [], `${ClericNatureDomain.title} - Cantrip (choose 1) ...`);
+                spells, selectedValues, [], `${ClericNatureDomain.title} - Cantrip (choose 1) ...`, true);
         }
         return options;
     }

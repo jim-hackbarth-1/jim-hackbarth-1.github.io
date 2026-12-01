@@ -107,8 +107,9 @@ export class SelectionModel {
         if (!isExpanded) {
             const optionDetailElement = optionElement.querySelector(".option-detail");
             if (this.#selectionModel.getOptionDetail) {
+                const sources = this.#selectionModel.sources;
                 optionDetailElement.innerHTML
-                    = await this.#selectionModel.getOptionDetail(this.#selectionModel.name, optionValue);
+                    = await this.#selectionModel.getOptionDetail(this.#selectionModel.name, optionValue, sources);
             }
             optionElement.classList.add("expanded");
         }

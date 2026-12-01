@@ -17,6 +17,16 @@ export class Sorcerer {
         return 6;
     }
 
+    static get startingEquipment() {
+        return `
+            
+        `;
+    }
+
+    static get startingGold() {
+        return "3d4 x 10 gp";
+    }
+
     static getMulticlassEligibility(character) {
         const charisma = Number(character.getAbilityScore("charisma"));
         if (charisma >= 13) {
@@ -37,6 +47,10 @@ export class Sorcerer {
 
     static get subClassLevel() {
         return 1;
+    }
+
+    static get abilityScoreImprovementLevels() {
+        return [4, 8, 12, 16, 19];
     }
 
     static getSelections(character, classIndex) {

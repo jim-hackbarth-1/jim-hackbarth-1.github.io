@@ -71,19 +71,19 @@ export class ElfDark {
 
         // Superior Darkvision
         const superiorDarkvisionHtml = `
-            <p><b>Superior Darkvision.</b> Your darkvision has a range of 120 feet, instead of 60.</p>
+            <p>Your darkvision has a range of 120 feet, instead of 60.</p>
         `;
         tempFeatures.push(character.getFeatureCard(`${ElfDark.name}-superior-darkvision`, "Superior Darkvision", superiorDarkvisionHtml));
 
         // Sunlight Sensitivity
         const sunlightSensitivityHtml = `
-            <p><b>Sunlight Sensitivity.</b> You have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you, the target of the attack, or whatever you are trying to perceive is in direct sunlight.</p>
+            <p>You have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you, the target of the attack, or whatever you are trying to perceive is in direct sunlight.</p>
         `;
         tempFeatures.push(character.getFeatureCard(`${ElfDark.name}-sunlight-sensitivity`, "Sunlight Sensitivity", sunlightSensitivityHtml));
 
         // Drow Magic - Dancing Lights
         const dancingLightsHtml = `
-            <p><b>Drow Magic  - Dancing Lights.</b> You know the Dancing Lights cantrip.</p>
+            <p>You know the Dancing Lights cantrip.</p>
         `;
         tempFeatures.push(character.getFeatureCard(
             `${ElfDark.name}-drow-magic-dancing-lights`, "Drow Magic - Dancing Lights", dancingLightsHtml));
@@ -91,7 +91,7 @@ export class ElfDark {
         // Drow Magic - Faerie Fire
         if (character.level >= 3) {
             const faerieFireHtml = `
-                <p><b>Drow Magic - Faerie Fire.</b> You can cast the Faerie Fire spell and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for this spell.</p>
+                <p>You can cast the Faerie Fire spell and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for this spell.</p>
             `;
             tempFeatures.push(character.getFeatureCard(
                 `${ElfDark.name}-drow-magic-faerie-fire`, "Drow Magic - Faerie Fire", faerieFireHtml));
@@ -100,7 +100,7 @@ export class ElfDark {
         // Drow Magic - Darkness
         if (character.level >= 5) {
             const darknessHtml = `
-                <b>Drow Magic - Darkness.</b> you can cast the Darkness spell once and regain the ability to do so when you finish a long rest.
+                <b>You can cast the Darkness spell once and regain the ability to do so when you finish a long rest.
             `;
             tempFeatures.push(character.getFeatureCard(`${ElfDark.name}-drow-magic-darkness`, "Drow Magic - Darkness", darknessHtml));
         }

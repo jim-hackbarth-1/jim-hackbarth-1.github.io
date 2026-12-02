@@ -110,7 +110,7 @@ export class ElfHigh {
 
         // Cantrip
         const cantripHtml = `
-            <p><b>Cantrip.</b> You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.</p>
+            <p>You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.</p>
         `;
         tempFeatures.push(character.getFeatureCard(`${ElfHigh.name}-cantrip`, "Cantrip", cantripHtml));
 

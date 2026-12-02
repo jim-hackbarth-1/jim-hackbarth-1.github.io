@@ -92,7 +92,7 @@ export class ElfDawn {
 
         // Dawn Elf Horsemanship
         const horsemanshipHtml = `
-            <p><b>Dawn Elf Horsemanship.</b> Mount or dismount with no movement cost and gain advantage on any effect that might cause the rider to be dismounted.</p>
+            <p>Mount or dismount with no movement cost and gain advantage on any effect that might cause the rider to be dismounted.</p>
         `;
         tempFeatures.push(character.getFeatureCard(`${ElfDawn.name}-horsemanship`, "Dawn Elf Horsemanship", horsemanshipHtml));
 

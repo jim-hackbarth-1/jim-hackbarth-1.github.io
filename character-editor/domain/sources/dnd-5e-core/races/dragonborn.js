@@ -103,7 +103,6 @@ export class Dragonborn {
             // damage resistance
             const damageResistanceHtml = `
                 <p>
-                    <b>Damage Resistance</b>
                     You have resistance to ${breathWeaponDamageAndResistanceType} damage.
                 </p>
             `;

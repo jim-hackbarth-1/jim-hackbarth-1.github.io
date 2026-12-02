@@ -72,7 +72,7 @@ export class DragonbornSeaDrakken {
             ? "dexterity"
             : "strength";
         const biteHtml = `
-            <p><b>Bite.</b> Make an attack role adding your proficiency bonus plus either Strength or Dexterity bonus.  Bite damage is 1d6 piercing, plus either Strength or Dexterity bonus.</p>
+            <p>Make an attack role adding your proficiency bonus plus either Strength or Dexterity bonus.  Bite damage is 1d6 piercing, plus either Strength or Dexterity bonus.</p>
         `;
         const attackInfo = character.getAttackInfo({
             attackAbility: biteAttackAbility,
@@ -95,7 +95,7 @@ export class DragonbornSeaDrakken {
             damageDice++;
         }
         const kissHtml = `
-            <p><b>Kiss of the Deep.</b> Upon touching a willing creature, the creature gains 2d6 hit points and the dragonborn loses hit points equal to one half of the total.  Alternatively, after a successful bite attack, the creature makes a constitution save (8 + Constitution modifier + proficiency bonus). Upon a failed save, the creature takes an additional 2d6 necrotic damage and the dragonborn regains one half of the total necrotic damage.  Half-damage upon a successful save. Whether touching a willing creature or attacking a foe, the effect increases to 3d6 at 6<sup>th</sup> level, 4d6 at 11<sup>th</sup> level, and 5d6 at 16<sup>th</sup> level.  After using Kiss of the Deep, it can’t be used again until after completing a short or long rest.</p>
+            <p>Upon touching a willing creature, the creature gains 2d6 hit points and the dragonborn loses hit points equal to one half of the total.  Alternatively, after a successful bite attack, the creature makes a constitution save (8 + Constitution modifier + proficiency bonus). Upon a failed save, the creature takes an additional 2d6 necrotic damage and the dragonborn regains one half of the total necrotic damage.  Half-damage upon a successful save. Whether touching a willing creature or attacking a foe, the effect increases to 3d6 at 6<sup>th</sup> level, 4d6 at 11<sup>th</sup> level, and 5d6 at 16<sup>th</sup> level.  After using Kiss of the Deep, it can’t be used again until after completing a short or long rest.</p>
         `;
         const kissAttackInfo = character.getAttackInfo({
             attackAbility: "constitution",

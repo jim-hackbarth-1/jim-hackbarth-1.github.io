@@ -80,7 +80,7 @@ export class ElfWood {
 
         // Mask of the Wild
         const maskOfTheWildHtml = `
-            <p><b>Mask of the Wild.</b> You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.</p>
+            <p>You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.</p>
         `;
         tempFeatures.push(character.getFeatureCard(`${ElfWood.name}-mask-of-the-wild`, "Mask of the Wild", maskOfTheWildHtml));
 

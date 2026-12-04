@@ -323,6 +323,30 @@ import { PotionOfSpeed } from "./equipment/potions/potion-of-speed.js";
 import { PotionOfVitality } from "./equipment/potions/potion-of-vitality.js";
 import { PotionOfWaterBreathing } from "./equipment/potions/potion-of-water-breathing.js";
 
+// equipment - rings
+import { RingOfAnimalInfluence } from "./equipment/rings/ring-of-animal-influence.js";
+import { RingOfDjinniSummoning } from "./equipment/rings/ring-of-djinni-summoning.js";
+import { RingOfElementalCommand } from "./equipment/rings/ring-of-elemental-command.js";
+import { RingOfEvasion } from "./equipment/rings/ring-of-evasion.js";
+import { RingOfFeatherFalling } from "./equipment/rings/ring-of-feather-falling.js";
+import { RingOfFreeAction } from "./equipment/rings/ring-of-free-action.js";
+import { RingOfInvisibility } from "./equipment/rings/ring-of-invisibility.js";
+import { RingOfJumping } from "./equipment/rings/ring-of-jumping.js";
+import { RingOfMindShielding } from "./equipment/rings/ring-of-mind-shielding.js";
+import { RingOfProtection } from "./equipment/rings/ring-of-protection.js";
+import { RingOfRegeneration } from "./equipment/rings/ring-of-regeneration.js";
+import { RingOfResistance } from "./equipment/rings/ring-of-resistance.js";
+import { RingOfShootingStars } from "./equipment/rings/ring-of-shooting-stars.js";
+import { RingOfSpellStoring } from "./equipment/rings/ring-of-spell-storing.js";
+import { RingOfSpellTurning } from "./equipment/rings/ring-of-spell-turning.js";
+import { RingOfSwimming } from "./equipment/rings/ring-of-swimming.js";
+import { RingOfTelekinesis } from "./equipment/rings/ring-of-telekinesis.js";
+import { RingOfTheRam } from "./equipment/rings/ring-of-the-ram.js";
+import { RingOfThreeWishes } from "./equipment/rings/ring-of-three-wishes.js";
+import { RingOfWarmth } from "./equipment/rings/ring-of-warmth.js";
+import { RingOfWaterWalking } from "./equipment/rings/ring-of-water-walking.js";
+import { RingOfXRayVision } from "./equipment/rings/ring-of-xray-vision.js";
+
 // equipment - spell-foci
 import { ArcaneFocusCrystal } from "./equipment/spell-foci/arcane-focus-crystal.js";
 import { ArcaneFocusOrb } from "./equipment/spell-foci/arcane-focus-orb.js";
@@ -667,12 +691,23 @@ import { ModifyMemory } from "./spells/level-5/modify-memory.js";
 import { Passwall } from "./spells/level-5/passwall.js";
 import { RaiseDead } from "./spells/level-5/raise-dead.js";
 import { Scrying } from "./spells/level-5/scrying.js";
+import { Telekinesis } from "./spells/level-5/telekinesis.js";
 import { TreeStride } from "./spells/level-5/tree-stride.js";
 import { WallOfStone } from "./spells/level-5/wall-of-stone.js";
+
+// spells - level 6
+import { ChainLightning } from "./spells/level-6/chain-lightning.js";
+import { WallOfIce } from "./spells/level-6/wall-of-ice.js";
 
 // spells - level 7
 import { Etherealness } from "./spells/level-7/etherealness.js";
 import { FingerOfDeath } from "./spells/level-7/finger-of-death.js";
+
+// spells - level 8
+import { DominateMonster } from "./spells/level-8/dominate-monster.js";
+
+// spells - level 9
+import { Wish } from "./spells/level-9/wish.js";
 
 export class DnD5ESource {
 
@@ -860,6 +895,13 @@ export class DnD5ESource {
         PotionOfHeroism, PotionOfInvisibility, PotionOfInvulnerability, PotionOfLongevity, PotionOfMindReading,
         PotionOfPoison, PotionOfResistance, PotionOfSpeed, PotionOfVitality, PotionOfWaterBreathing, 
 
+        // rings
+        RingOfAnimalInfluence, RingOfDjinniSummoning, RingOfElementalCommand, RingOfEvasion, RingOfFeatherFalling,
+        RingOfFreeAction, RingOfInvisibility, RingOfJumping, RingOfMindShielding, RingOfProtection,
+        RingOfRegeneration, RingOfResistance, RingOfShootingStars, RingOfSpellStoring, RingOfSpellTurning,
+        RingOfSwimming, RingOfTelekinesis, RingOfTheRam, RingOfThreeWishes, RingOfWarmth,
+        RingOfWaterWalking, RingOfXRayVision, 
+
         // spell-foci
         ArcaneFocusCrystal, ArcaneFocusOrb, ArcaneFocusRod, ArcaneFocusStaff, ArcaneFocusWand,
         DruidicFocusMistletoe, DruidicFocusStaff, DruidicFocusTotem, DruidicFocusWand, HolySymbolAmulet,
@@ -977,10 +1019,20 @@ export class DnD5ESource {
         AntiLifeShell, Cloudkill, CommuneWithNature, ConeOfCold, ConjureElemental,
         DestructiveWave, DominatePerson, Dream, FlameStrike, HoldMonster,
         InsectPlague, LegendLore, MassCureWounds, ModifyMemory, Passwall,
-        RaiseDead, Scrying, TreeStride, WallOfStone,
+        RaiseDead, Scrying, Telekinesis, TreeStride, WallOfStone,
+
+        // level 6
+        ChainLightning, WallOfIce,
 
         // level 7
-        Etherealness, FingerOfDeath
+        Etherealness, FingerOfDeath,
+
+        // level 8
+        DominateMonster,
+
+        // level 9
+        Wish
+        
     ];
     static getSpells() {
         return DnD5ESource.#spells;

@@ -43,6 +43,8 @@ class PrintViewModel {
             if (isProficient) {
                 savingThrow += proficiencyBonus;
             }
+            const savingThrowModifier = this.#getModifiers(character, `saving-throw:${ability.name}`, true);
+            savingThrow += savingThrowModifier;
             const savingThrowLabel = (savingThrow >= 0) ? `+ ${savingThrow}` : `- ${Math.abs(savingThrow)}`;
             abilities.push({
                 title: ability.title,
@@ -467,7 +469,8 @@ class PrintViewModel {
         let resetCategories = [
             { name: "short-rest", title: "Per Short rest" },
             { name: "long-rest", title: "Per Long rest" },
-            { name: "next-dawn", title: "Next dawn" }
+            { name: "next-dawn", title: "Uses until next dawn" },
+            { name: "none", title: "Uses" }
         ];
         const useInfoLabels = [];
         for (const resetCategory of resetCategories) {
@@ -755,6 +758,10 @@ class PrintViewModel {
             if (feature.level == 0) {
                 spellInfoHtml = `<div class="spell-info">${feature.school} cantrip</div>`;
             }
+            spellInfoHtml += `<div><b>Casting time:</b> ${feature.castingTime}</div>`;
+            spellInfoHtml += `<div><b>Range:</b> ${feature.range}</div>`;
+            spellInfoHtml += `<div><b>Components:</b> ${feature.components}</div>`;
+            spellInfoHtml += `<div><b>Duration:</b> ${feature.duration}</div>`;
         }
         let sourceHtml = "";
         if (feature.cardSource) {

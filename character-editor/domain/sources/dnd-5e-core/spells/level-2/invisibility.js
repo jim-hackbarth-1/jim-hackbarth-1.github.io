@@ -13,7 +13,7 @@ export class Invisibility {
     static get range() { return "Touch"; }
     static get components() { return "V, S, M (an eyelash encased in gum arabic)"; }
     static get duration() { return "Concentration, up to 1 hour"; }
-    static get html() { return DnD5ESource.getSpellHtml(Aid, Aid.#content); }
+    static get html() { return DnD5ESource.getSpellHtml(Invisibility, Invisibility.#content); }
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];

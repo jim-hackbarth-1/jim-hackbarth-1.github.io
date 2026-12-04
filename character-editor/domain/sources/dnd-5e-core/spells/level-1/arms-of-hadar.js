@@ -20,7 +20,7 @@ export class ArmsOfHadar {
 
         const attackInfo = character.getAttackInfo(
             { target: "dc", saveAbility: "strength", damageDice: "2d6", damageType: "necrotic", notes: ["Half damage on save"] });
-        tempFeatures.push(character.getSpellCard(BurningHands, ArmsOfHadar.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(ArmsOfHadar, ArmsOfHadar.#content, characterSpellClasses, attackInfo));
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = ArmsOfHadar.name

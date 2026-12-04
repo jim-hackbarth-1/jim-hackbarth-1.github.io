@@ -75,6 +75,10 @@ export class FeatureUtilities {
             title: spell.title,
             level: spell.level,
             school: spell.school,
+            castingTime: spell.castingTime,
+            range: spell.range,
+            components: spell.components,
+            duration: spell.duration,
             cardType: "spell-card",
             attacks: attacks,
             html: html

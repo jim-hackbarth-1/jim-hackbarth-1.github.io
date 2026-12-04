@@ -155,7 +155,7 @@ export class ArmorOfResistance {
         { name: "acid", title: "Acid" },
         { name: "cold", title: "Cold" },
         { name: "fire", title: "Fire" },
-        { name: "Force", title: "Force" },
+        { name: "force", title: "Force" },
         { name: "lightning", title: "Lightning" },
         { name: "necrotic", title: "Necrotic" },
         { name: "poison", title: "Poison" },

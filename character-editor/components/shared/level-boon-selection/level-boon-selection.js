@@ -288,6 +288,9 @@ class LevelBoonSelectionModel {
     }
 
     #initializeDetails() {
+        if (!this.#selectionModel) {
+            return;
+        }
         this.#kitElement.querySelector(".selection-title").innerHTML = `Level ${this.#selectionModel.level} ability score improvement or feat:`;
         const isComplete = this.#updateCompletedDisplay();
         if (!isComplete) {
@@ -296,7 +299,10 @@ class LevelBoonSelectionModel {
             this.#kitElement.querySelector(".selection-content").classList.remove("hidden");
         }
         if (this.#levelBoon?.feat) {
-            this.#kitElement.querySelector(".data-radio-feat").click();
+            const radioFeat = this.#kitElement.querySelector(".data-radio-feat");
+            if (radioFeat) {
+                radioFeat.click();
+            }
         }
         else {
             const element = this.#kitElement.querySelector(".data-radio-ability-scores");

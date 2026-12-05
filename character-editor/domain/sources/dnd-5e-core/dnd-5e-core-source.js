@@ -653,22 +653,37 @@ import { WindWall } from "./spells/level-3/wind-wall.js";
 
 // spells - level 4
 import { ArcaneEye } from "./spells/level-4/arcane-eye.js";
+import { AuraOfLife } from "./spells/level-4/aura-of-life.js";
+import { AuraOfPurity } from "./spells/level-4/aura-of-purity.js";
+import { Banishment } from "./spells/level-4/banishment.js";
 import { Blight } from "./spells/level-4/blight.js";
+import { Compulsion } from "./spells/level-4/compulsion.js";
 import { Confusion } from "./spells/level-4/confusion.js";
+import { ConjureMinorElementals } from "./spells/level-4/conjure-minor-elementals.js";
+import { ConjureWoodlandBeings } from "./spells/level-4/conjure-woodland-beings.js";
 import { ControlWater } from "./spells/level-4/control-water.js";
 import { DeathWard } from "./spells/level-4/death-ward.js";
 import { DimensionDoor } from "./spells/level-4/dimension-door.js";
 import { Divination } from "./spells/level-4/divination.js";
 import { DominateBeast } from "./spells/level-4/dominate-beast.js";
+import { EvardsBlackTentacles } from "./spells/level-4/evards-black-tentacles.js";
+import { Fabricate } from "./spells/level-4/fabricate.js";
 import { FireShield } from "./spells/level-4/fire-shield.js";
 import { FreedomOfMovement } from "./spells/level-4/freedom-of-movement.js";
+import { GiantInsect } from "./spells/level-4/giant-insect.js";
 import { GraspingVine } from "./spells/level-4/grasping-vine.js";
 import { GreaterInvisibility } from "./spells/level-4/greater-invisibility.js";
 import { GuardianOfFaith } from "./spells/level-4/guardian-of-faith.js";
 import { HallucinatoryTerrain } from "./spells/level-4/hallucinatory-terrain.js";
 import { IceStorm } from "./spells/level-4/ice-storm.js";
+import { LeomundsSecretChest } from "./spells/level-4/leomunds-secret-chest.js";
 import { LocateCreature } from "./spells/level-4/locate-creature.js";
+import { MordenkainensFaithfulHound } from "./spells/level-4/mordenkainens-faithful-hound.js";
+import { MordenkainensPrivateSanctum } from "./spells/level-4/mordenkainens-private-sanctum.js";
+import { OtilukesResilientSphere } from "./spells/level-4/otilukes-resilient-sphere.js";
+import { PhantasmalKiller } from "./spells/level-4/phantasmal-killer.js";
 import { Polymorph } from "./spells/level-4/polymorph.js";
+import { StaggeringSmite } from "./spells/level-4/staggering-smite.js";
 import { StoneShape } from "./spells/level-4/stone-shape.js";
 import { Stoneskin } from "./spells/level-4/stoneskin.js";
 import { WallOfFire } from "./spells/level-4/wall-of-fire.js";
@@ -1010,10 +1025,13 @@ export class DnD5ESource {
         Tongues, VampiricTouch, WaterBreathing, WaterWalk, WindWall, 
 
         // level 4
-        ArcaneEye, Blight, Confusion, ControlWater, DeathWard,
-        DimensionDoor, Divination, DominateBeast, FireShield, FreedomOfMovement,
-        GraspingVine, GreaterInvisibility, GuardianOfFaith, HallucinatoryTerrain, IceStorm,
-        LocateCreature, Polymorph, StoneShape, Stoneskin, WallOfFire, 
+        ArcaneEye, AuraOfLife, AuraOfPurity, Banishment, Blight,
+        Compulsion, Confusion, ConjureMinorElementals, ConjureWoodlandBeings, ControlWater,
+        DeathWard, DimensionDoor, Divination, DominateBeast, EvardsBlackTentacles,
+        Fabricate, FireShield, FreedomOfMovement, GiantInsect, GraspingVine,
+        GreaterInvisibility, GuardianOfFaith, HallucinatoryTerrain, IceStorm, LeomundsSecretChest,
+        LocateCreature, MordenkainensFaithfulHound, MordenkainensPrivateSanctum, OtilukesResilientSphere, PhantasmalKiller,
+        Polymorph, StaggeringSmite, StoneShape, Stoneskin, WallOfFire, 
 
         // level 5
         AntiLifeShell, Cloudkill, CommuneWithNature, ConeOfCold, ConjureElemental,

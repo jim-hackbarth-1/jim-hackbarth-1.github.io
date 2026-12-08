@@ -21,11 +21,32 @@ export class KeenMind {
     }
 
     static applyModifiers(character, classIndex, level, targetFilters) {
-
+        const modifiers = [];
+        modifiers.push(
+        {
+            name: `${KeenMind.name}-ability-score-modifier`,
+            target: "ability-score:intelligence",
+            value: 1,
+            title: KeenMind.title,
+        });
+        for (const modifier of modifiers) {
+            if (targetFilters.includeTarget(modifier.target)) {
+                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyValue = KeenMind.name;
+                character.addModifier(modifier);
+            }
+        }
     }
 
     static applyFeatures(features, character, classIndex, level) {
-
+        const tempFeatures = [];
+        tempFeatures.push(character.getFeatureCard(KeenMind.name, KeenMind.title, KeenMind.#content));
+        for (const feature of tempFeatures) {
+            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyValue = KeenMind.name;
+            feature.cardSource = `${KeenMind.title} (Feat)`;
+            features.push(feature);
+        }
     }
 
     static applySpells(spells, character, classIndex, level) {
@@ -34,7 +55,13 @@ export class KeenMind {
 
     static #content = `
         <p>
-            [Feat content here]
+            You have a mind that can track time, direction, and detail with uncanny precision. You gain the following benefits.
+            <ul>
+                <li>Increase your Intelligence score by 1, to a maximum of 20.</li>
+                <li>You always know which way is north.</li>
+                <li>You always know the number of hours left before the next sunrise or sunset.</li>
+                <li>You can accurately recall anything you have seen or heard within the past month.</li>
+            </ul>
         </p>
     `;
 

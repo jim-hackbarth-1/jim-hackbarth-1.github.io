@@ -44,8 +44,8 @@ export class DragonbornSeaDrakken {
         ];
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = "subRace";
-                modifier.sourcePropertyValue = "dragonborn-sea-drakken";
+                modifier.sourcePropertyName = "sub-race";
+                modifier.sourcePropertyValue = DragonbornSeaDrakken.name;
                 character.addModifier(modifier);
             }
         }

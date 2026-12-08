@@ -162,8 +162,6 @@ export class Fighter {
                 value: "heavy-armor",
                 target: "armor-proficiency"
             });
-
-            const proficiencyBonus = character.getProficiencyBonus();
             modifiers.push({
                 name: `${Fighter.name}-saving-throw-proficiency-strength`,
                 title: "Saving throw proficiency",

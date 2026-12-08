@@ -142,7 +142,7 @@ export class FeatureUtilities {
     }
 
     #getWeaponAttacks(character, inventoryIndex, weapon) {
-
+        
         // get attack modifiers
         let attackModifiers = [];
         const descriptions = [];
@@ -168,7 +168,7 @@ export class FeatureUtilities {
             damageModifiers.push({ name: attackAbility, title: attackAbilityTitle, value: attackAbilityModifier });
             totalDamageModifier = Number(damageModifiers.map(m => Number(m.value)).reduce((a, b) => a + b, 0));
             damageDice = weapon.properties.find(p => p.name == "damage-dice")?.value;
-            descriptions.push(this.#getDamageDescription(character, damageDice, totalDamageModifier, damageType));
+            descriptions.push(this.#getDamageDescription(character, damageDice, totalDamageModifier, damageType, inventoryIndex, weapon));
         }
 
         // range, reach
@@ -351,7 +351,7 @@ export class FeatureUtilities {
 
     #getDamageDescription(character, damageDice, damageModifier, damageType, inventoryIndex, weapon, spellClass, spell) {
         const modifiedDamageDice = this.#getModifiedDamageDice(
-            character, damageDice, damageModifier, damageType, inventoryIndex, weapon, spellClass, spell);
+            character, damageDice, inventoryIndex, weapon, spellClass, spell);
         let damageDieList = modifiedDamageDice.split("+").map(s => s.trim());
         const additionalModifiers = damageDieList
             .filter(s => s.endsWith("d1")).map(s => Number(s.replace("d1", ""))).reduce((a, b) => a + b, 0);

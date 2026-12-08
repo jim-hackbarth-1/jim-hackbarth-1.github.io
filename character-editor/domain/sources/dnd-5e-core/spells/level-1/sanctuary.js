@@ -17,7 +17,8 @@ export class Sanctuary {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Sanctuary, Sanctuary.#content));
+        const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
+        tempFeatures.push(character.getSpellCard(Sanctuary, Sanctuary.#content, characterSpellClasses, attackInfo));
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Sanctuary.name

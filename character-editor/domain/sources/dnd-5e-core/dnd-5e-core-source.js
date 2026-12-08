@@ -523,7 +523,7 @@ import { MagicMissile } from "./spells/level-1/magic-missile.js";
 import { ProtectionFromEvilAndGood } from "./spells/level-1/protection-from-evil-and-good.js";
 import { PurifyFoodAndDrink } from "./spells/level-1/purify-food-and-drink.js";
 import { RayOfSickness } from "./spells/level-1/ray-of-sickness.js";
-import { Sanctuary } from "./spells/level-1/santuary.js";
+import { Sanctuary } from "./spells/level-1/sanctuary.js";
 import { SearingSmite } from "./spells/level-1/searing-smite.js";
 import { ShieldOfFaith } from "./spells/level-1/shield-of-faith.js";
 import { Shield_Spell } from "./spells/level-1/shield.js";
@@ -722,6 +722,7 @@ import { FingerOfDeath } from "./spells/level-7/finger-of-death.js";
 import { DominateMonster } from "./spells/level-8/dominate-monster.js";
 
 // spells - level 9
+import { AstralProjection } from "./spells/level-9/astral-projection.js";
 import { Wish } from "./spells/level-9/wish.js";
 
 export class DnD5ESource {
@@ -1049,7 +1050,7 @@ export class DnD5ESource {
         DominateMonster,
 
         // level 9
-        Wish
+        AstralProjection, Wish
         
     ];
     static getSpells() {

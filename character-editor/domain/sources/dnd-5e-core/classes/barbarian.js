@@ -143,7 +143,6 @@ export class Barbarian {
             target: "weapon-proficiency"
         });
         if (character.classes[0].value == Barbarian.name) {
-            const proficiencyBonus = character.getProficiencyBonus();
             modifiers.push({
                 name: `${Barbarian.name}-saving-throw-proficiency-strength`,
                 title: "Saving throw proficiency",

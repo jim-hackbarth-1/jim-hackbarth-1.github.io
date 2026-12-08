@@ -121,12 +121,6 @@ export class FolkHero {
     }
 
     static applyFeatures(features, character) {
-        // background
-
-        // proficiency with land vehicles
-
-        //Rustic Hospitality
-
         const tempFeatures = [];
 
         // background

@@ -347,6 +347,10 @@ import { RingOfWarmth } from "./equipment/rings/ring-of-warmth.js";
 import { RingOfWaterWalking } from "./equipment/rings/ring-of-water-walking.js";
 import { RingOfXRayVision } from "./equipment/rings/ring-of-xray-vision.js";
 
+// equipment - scrolls
+import { ScrollOfProtection } from "./equipment/scrolls/scroll-of-protection.js";
+import { ScrollSpell } from "./equipment/scrolls/scroll-spell.js";
+
 // equipment - spell-foci
 import { ArcaneFocusCrystal } from "./equipment/spell-foci/arcane-focus-crystal.js";
 import { ArcaneFocusOrb } from "./equipment/spell-foci/arcane-focus-orb.js";
@@ -917,6 +921,9 @@ export class DnD5ESource {
         RingOfRegeneration, RingOfResistance, RingOfShootingStars, RingOfSpellStoring, RingOfSpellTurning,
         RingOfSwimming, RingOfTelekinesis, RingOfTheRam, RingOfThreeWishes, RingOfWarmth,
         RingOfWaterWalking, RingOfXRayVision, 
+
+        // scrolls
+        ScrollOfProtection, ScrollSpell,
 
         // spell-foci
         ArcaneFocusCrystal, ArcaneFocusOrb, ArcaneFocusRod, ArcaneFocusStaff, ArcaneFocusWand,

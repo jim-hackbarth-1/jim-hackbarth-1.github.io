@@ -26,8 +26,10 @@ export class RingOfSpellStoring {
             spells = spells.filter(s => Number(s.level) > 0 && Number(s.level) <= 5);
             const selectedValues = item.selections.find(s => s.name == selectionName)?.values ?? [];
             for (const selectedValue of selectedValues) {
-                const parts = selectedValue.value.split("xxxxx");
-                selectedValue.value = parts[0];
+                if (selectedValue.value) {
+                    const parts = selectedValue.value.split("xxxxx");
+                    selectedValue.value = parts[0];
+                } 
             }
             options = character.getSelectionOptions(spells, selectedValues, [], "Spells (choose 5) ...");
             for (const option of options) {

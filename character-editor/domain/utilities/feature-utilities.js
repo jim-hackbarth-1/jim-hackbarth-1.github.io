@@ -326,6 +326,11 @@ export class FeatureUtilities {
                             continue;
                         }
                     }
+                    if (condition.name == "is-spell") {
+                        if (!spell) {
+                            continue;
+                        }
+                    }
                     conditionsMet = true;
                 }
             }
@@ -370,6 +375,19 @@ export class FeatureUtilities {
             description = `${damageDiceDescription}${modifierDescription} ${damageType} damage`.trim();
             if (description.startsWith("+")) {
                 description = description.replace("+", "").trim();
+            }
+        }
+        const additionalDamageDiceModifiers = this.#getFeatureCardTargetModifiers(
+            character, "additional-damage-dice", inventoryIndex, weapon, spellClass, spell);
+        for (const modifier of additionalDamageDiceModifiers) {
+            const parts = modifier.value.split(":");
+            const modifierDamage = parts[0];
+            const modifierDamageType = parts[1];
+            if (description == "0 damage") {
+                description = `${modifierDamage} ${modifierDamageType} damage`;
+            }
+            else {
+                description += ` + ${modifierDamage} ${modifierDamageType} damage`;
             }
         }
         return description;

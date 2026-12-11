@@ -161,7 +161,9 @@ export class SpellSelectionModel {
     }
 
     #initializeDetails() {
-
+        if (!this.#selectionModel) {
+            return;
+        }
         const hasCantrips = this.#selectionModel.cantrips?.currentSelections;
         const hasSpells = this.#selectionModel.spells?.currentSelections;
         if (!hasCantrips && !hasSpells) {

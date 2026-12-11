@@ -108,8 +108,13 @@ export class SelectionModel {
             const optionDetailElement = optionElement.querySelector(".option-detail");
             if (this.#selectionModel.getOptionDetail) {
                 const sources = this.#selectionModel.sources;
-                optionDetailElement.innerHTML
-                    = await this.#selectionModel.getOptionDetail(this.#selectionModel.name, optionValue, sources);
+                try {
+                    optionElement.style.cursor = "wait";
+                    optionDetailElement.innerHTML
+                        = await this.#selectionModel.getOptionDetail(this.#selectionModel.name, optionValue, sources);
+                }
+                catch { }
+                optionElement.style.cursor = "default";
             }
             optionElement.classList.add("expanded");
         }

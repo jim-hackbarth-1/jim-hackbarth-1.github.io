@@ -3,7 +3,7 @@ import { DnD5ESource } from "../../dnd-5e-core-source.js";
 
 export class LegendLore {
 
-    static get name() { return "legend-life"; }
+    static get name() { return "legend-lore"; }
     static get title() { return "Legend Lore"; }
     static get level() { return 5; }
     static get school() { return "divination"; }

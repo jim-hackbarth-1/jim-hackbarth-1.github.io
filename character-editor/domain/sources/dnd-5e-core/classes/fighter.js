@@ -66,7 +66,7 @@ export class Fighter {
             return selections;
         }
         selections.push(character.getSelection(
-            character.selections, `${Fighter.name}-fighting-style`, "Fighting style", 1))
+            character.selections, `${Fighter.name}-fighting-style`, "Fighting style", 1));
         if (Number(classIndex) == 0) {
             selections.push(character.getSelection(
                 character.selections, `${Fighter.name}-skill-proficiencies`, "Skill Proficiencies", 2));

@@ -695,6 +695,7 @@ import { WallOfFire } from "./spells/level-4/wall-of-fire.js";
 // spells - level 5
 import { AntiLifeShell } from "./spells/level-5/antilife-shell.js";
 import { Cloudkill } from "./spells/level-5/cloudkill.js";
+import { Commune } from "./spells/level-5/commune.js";
 import { CommuneWithNature } from "./spells/level-5/commune-with-nature.js";
 import { ConeOfCold } from "./spells/level-5/cone-of-cold.js";
 import { ConjureElemental } from "./spells/level-5/conjure-elemental.js";
@@ -1042,10 +1043,11 @@ export class DnD5ESource {
         Polymorph, StaggeringSmite, StoneShape, Stoneskin, WallOfFire, 
 
         // level 5
-        AntiLifeShell, Cloudkill, CommuneWithNature, ConeOfCold, ConjureElemental,
-        DestructiveWave, DominatePerson, Dream, FlameStrike, HoldMonster,
-        InsectPlague, LegendLore, MassCureWounds, ModifyMemory, Passwall,
-        RaiseDead, Scrying, Telekinesis, TreeStride, WallOfStone,
+        AntiLifeShell, Cloudkill, Commune, CommuneWithNature, ConeOfCold,
+        ConjureElemental, DestructiveWave, DominatePerson, Dream, FlameStrike,
+        HoldMonster, InsectPlague, LegendLore, MassCureWounds, ModifyMemory,
+        Passwall, RaiseDead, Scrying, Telekinesis, TreeStride,
+        WallOfStone,
 
         // level 6
         ChainLightning, WallOfIce,

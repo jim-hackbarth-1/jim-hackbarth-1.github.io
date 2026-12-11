@@ -31,39 +31,45 @@ export class Scrying {
         </p>
         <p>
             <table>
-            <tr>
-                <td>Knowledge</td>
-                <td>Save Modifier</td>
-            </tr>
-            <tr>
-                <td>Secondhand (you have heard of the target)</td>
-                <td>+5</td>
-            </tr>
-            <tr>
-                <td>Firsthand (you have met the target)</td>
-                <td>+0</td>
-            </tr>
-            <tr>
-                <td>Familiar (you know the target well)</td>
-                <td>-5</td>
-            </tr>
-            <tr>
-                <td>Connection</td>
-                <td>Save Modifier</td>
-            </tr>
-            <tr>
-                <td>Likeness or picture</td>
-                <td>-2</td>
-            </tr>
-            <tr>
-                <td>Possession or garment</td>
-                <td>-4</td>
-            </tr>
-            <tr>
-                <td>Body part, lock of hair, bit of nail, or the like</td>
-                <td>-10</td>
-            </tr>
+                <tr>
+                    <th>Knowledge</th>
+                    <th>Save Modifier</th>
+                </tr>
+                <tr>
+                    <td>Secondhand (you have heard of the target)</td>
+                    <td>+5</td>
+                </tr>
+                <tr>
+                    <td>Firsthand (you have met the target)</td>
+                    <td>+0</td>
+                </tr>
+                <tr>
+                    <td>Familiar (you know the target well)</td>
+                    <td>-5</td>
+                </tr>
             </table>
+        </p>
+        <p>
+            <table
+                <tr>
+                    <th>Connection</th>
+                    <th>Save Modifier</th>
+                </tr>
+                <tr>
+                    <td>Likeness or picture</td>
+                    <td>-2</td>
+                </tr>
+                <tr>
+                    <td>Possession or garment</td>
+                    <td>-4</td>
+                </tr>
+                <tr>
+                    <td>Body part, lock of hair, bit of nail, or the like</td>
+                    <td>-10</td>
+                </tr>
+            </table>
+        </p>
+        <p>
             On a successful save, the target isn’t affected, and you can’t use this spell against it again for 24 hours.
         </p>
         <p>

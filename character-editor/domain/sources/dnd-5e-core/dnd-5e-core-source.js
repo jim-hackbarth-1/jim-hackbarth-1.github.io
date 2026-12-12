@@ -693,26 +693,47 @@ import { Stoneskin } from "./spells/level-4/stoneskin.js";
 import { WallOfFire } from "./spells/level-4/wall-of-fire.js";
 
 // spells - level 5
+import { AnimateObjects } from "./spells/level-5/animate-objects.js";
 import { AntiLifeShell } from "./spells/level-5/antilife-shell.js";
+import { Awaken } from "./spells/level-5/awaken.js";
+import { BanishingSmite } from "./spells/level-5/banishing-smite.js";
+import { BigbysHand } from "./spells/level-5/bigbys-hand.js";
+import { CircleOfPower } from "./spells/level-5/circle-of-power.js";
 import { Cloudkill } from "./spells/level-5/cloudkill.js";
-import { Commune } from "./spells/level-5/commune.js";
 import { CommuneWithNature } from "./spells/level-5/commune-with-nature.js";
+import { Commune } from "./spells/level-5/commune.js";
 import { ConeOfCold } from "./spells/level-5/cone-of-cold.js";
 import { ConjureElemental } from "./spells/level-5/conjure-elemental.js";
+import { ConjureVolley } from "./spells/level-5/conjure-volley.js";
+import { ContactOtherPlane } from "./spells/level-5/contact-other-plane.js";
+import { Contagion } from "./spells/level-5/contagion.js";
+import { Creation } from "./spells/level-5/creation.js";
 import { DestructiveWave } from "./spells/level-5/destructive-wave.js";
+import { DispelEvilAndGood } from "./spells/level-5/dispel-evil-and-good.js";
 import { DominatePerson } from "./spells/level-5/dominate-person.js";
 import { Dream } from "./spells/level-5/dream.js";
 import { FlameStrike } from "./spells/level-5/flame-strike.js";
+import { Geas } from "./spells/level-5/geas.js";
+import { GreaterRestoration } from "./spells/level-5/greater-restoration.js";
+import { Hallow } from "./spells/level-5/hallow.js";
 import { HoldMonster } from "./spells/level-5/hold-monster.js";
 import { InsectPlague } from "./spells/level-5/insect-plague.js";
 import { LegendLore } from "./spells/level-5/legend-lore.js";
 import { MassCureWounds } from "./spells/level-5/mass-cure-wounds.js";
+import { Mislead } from "./spells/level-5/mislead.js";
 import { ModifyMemory } from "./spells/level-5/modify-memory.js";
 import { Passwall } from "./spells/level-5/passwall.js";
+import { PlanarBinding } from "./spells/level-5/planar-binding.js";
 import { RaiseDead } from "./spells/level-5/raise-dead.js";
+import { RarysTelepathicBond } from "./spells/level-5/rarys-telepathic-bond.js";
+import { Reincarnate } from "./spells/level-5/reincarnate.js";
 import { Scrying } from "./spells/level-5/scrying.js";
+import { Seeming } from "./spells/level-5/seeming.js";
+import { SwiftQuiver } from "./spells/level-5/swift-quiver.js";
 import { Telekinesis } from "./spells/level-5/telekinesis.js";
+import { TeleportationCircle } from "./spells/level-5/teleportation-circle.js";
 import { TreeStride } from "./spells/level-5/tree-stride.js";
+import { WallOfForce } from "./spells/level-5/wall-of-force.js";
 import { WallOfStone } from "./spells/level-5/wall-of-stone.js";
 
 // spells - level 6
@@ -1043,11 +1064,15 @@ export class DnD5ESource {
         Polymorph, StaggeringSmite, StoneShape, Stoneskin, WallOfFire, 
 
         // level 5
-        AntiLifeShell, Cloudkill, Commune, CommuneWithNature, ConeOfCold,
-        ConjureElemental, DestructiveWave, DominatePerson, Dream, FlameStrike,
-        HoldMonster, InsectPlague, LegendLore, MassCureWounds, ModifyMemory,
-        Passwall, RaiseDead, Scrying, Telekinesis, TreeStride,
-        WallOfStone,
+        AnimateObjects, AntiLifeShell, Awaken, BanishingSmite, BigbysHand,
+        CircleOfPower, Cloudkill, CommuneWithNature, Commune, ConeOfCold,
+        ConjureElemental, ConjureVolley, ContactOtherPlane, Contagion, Creation,
+        DestructiveWave, DispelEvilAndGood, DominatePerson, Dream, FlameStrike,
+        Geas, GreaterRestoration, Hallow, HoldMonster, InsectPlague,
+        LegendLore, MassCureWounds, Mislead, ModifyMemory, Passwall,
+        PlanarBinding, RaiseDead, RarysTelepathicBond, Reincarnate, Scrying,
+        Seeming, SwiftQuiver, Telekinesis, TeleportationCircle, TreeStride,
+        WallOfForce, WallOfStone, 
 
         // level 6
         ChainLightning, WallOfIce,

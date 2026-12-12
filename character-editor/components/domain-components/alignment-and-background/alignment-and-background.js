@@ -449,7 +449,7 @@ class DomainAlignmentAndBackgroundModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateBackgroundSelection(selectionModelName, selectedOptions) {
+    async updateBackgroundSelection(selectionModelName, selectedOptions, hasDependentSelections) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {
@@ -467,6 +467,9 @@ class DomainAlignmentAndBackgroundModel {
             selection: selection,
             section: "details-alignment-and-background"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector("#background-selections-row"));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 

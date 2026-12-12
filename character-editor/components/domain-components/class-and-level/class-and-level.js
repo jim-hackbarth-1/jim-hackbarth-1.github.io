@@ -283,7 +283,7 @@ export class DomainClassAndLevelModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateClassSelection(selectionModelName, selectedOptions) {
+    async updateClassSelection(selectionModelName, selectedOptions, hasDependentSelections) {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("class-", ""));
         const modelName = parts[1];
@@ -305,6 +305,9 @@ export class DomainClassAndLevelModel {
             selection: selection,
             section: "details-class-and-level"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector(`#class-selections-row-${classIndex}`));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 
@@ -423,7 +426,7 @@ export class DomainClassAndLevelModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateSubClassSelection(selectionModelName, selectedOptions) {
+    async updateSubClassSelection(selectionModelName, selectedOptions, hasDependentSelections) {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("sub-class-", ""));
         const modelName = parts[1];
@@ -445,6 +448,9 @@ export class DomainClassAndLevelModel {
             selection: selection,
             section: "details-class-and-level"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector(`#sub-class-selections-row-${classIndex}`));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 

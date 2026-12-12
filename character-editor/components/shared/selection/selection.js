@@ -168,7 +168,7 @@ export class SelectionModel {
                     this.toggleDropDown();
                     this.#displayCurrentSelection();
                     await this.#selectionModel.updateSelection(
-                        this.#selectionModel.name, this.#selectionModel.currentSelections);
+                        this.#selectionModel.name, this.#selectionModel.currentSelections, this.#selectionModel.hasDependentSelections);
                 }
                 else {
                     const selectedValues = [...this.#kitElement.querySelectorAll("input[type='checkbox']:checked")]

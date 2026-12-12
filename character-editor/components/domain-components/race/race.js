@@ -140,7 +140,7 @@ class DomainRaceModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateRaceSelection(selectionModelName, selectedOptions) {
+    async updateRaceSelection(selectionModelName, selectedOptions, hasDependentSelections) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {
@@ -158,6 +158,9 @@ class DomainRaceModel {
             selection: selection,
             section: "details-race"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector("#race-selections-row"));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 
@@ -261,7 +264,7 @@ class DomainRaceModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateSubRaceSelection(selectionModelName, selectedOptions) {
+    async updateSubRaceSelection(selectionModelName, selectedOptions, hasDependentSelections) {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {
@@ -279,6 +282,9 @@ class DomainRaceModel {
             selection: selection,
             section: "details-race"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector("#sub-race-selections-row"));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 

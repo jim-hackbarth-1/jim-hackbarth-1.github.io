@@ -267,7 +267,7 @@ class LevelBoonSelectionModel {
         return option.html ?? "[no detail available]";
     }
 
-    updateFeatSelection = async (selectionModelName, selectedOptions) => {
+    updateFeatSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {
@@ -284,6 +284,9 @@ class LevelBoonSelectionModel {
             selection: selection,
             section: "details-class-and-level"
         };
+        if (hasDependentSelections) {
+            await UIKit.renderer.renderElement(this.#kitElement.querySelector(".feats-container"));
+        }
         await UIKit.messenger.publish(EditorViewModel.CharacterUpdateStartedTopic, message);
     }
 

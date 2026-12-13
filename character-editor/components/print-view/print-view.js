@@ -470,6 +470,7 @@ class PrintViewModel {
             { name: "short-rest", title: "Per Short rest" },
             { name: "long-rest", title: "Per Long rest" },
             { name: "next-dawn", title: "Uses until next dawn" },
+            { name: "encounter", title: "Per encounter" },
             { name: "none", title: "Uses" }
         ];
         const useInfoLabels = [];

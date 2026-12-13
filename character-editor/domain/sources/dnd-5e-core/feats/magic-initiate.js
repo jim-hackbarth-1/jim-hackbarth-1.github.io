@@ -64,6 +64,10 @@ export class MagicInitiate {
                 target: "spell-casting-class"
             });
         }
+        else {
+            character.removeSelection(`${MagicInitiate.name}-cantrips`);
+            character.removeSelection(`${MagicInitiate.name}-spell`);
+        }
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
                 modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;

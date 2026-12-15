@@ -737,8 +737,38 @@ import { WallOfForce } from "./spells/level-5/wall-of-force.js";
 import { WallOfStone } from "./spells/level-5/wall-of-stone.js";
 
 // spells - level 6
+import { ArcaneGate } from "./spells/level-6/arcane-gate.js";
+import { BladeBarrier } from "./spells/level-6/blade-barrier.js";
 import { ChainLightning } from "./spells/level-6/chain-lightning.js";
+import { CircleOfDeath } from "./spells/level-6/circle-of-death.js";
+import { ConjureFey } from "./spells/level-6/conjure-fey.js";
+import { Contingency } from "./spells/level-6/contingency.js";
+import { CreateUndead } from "./spells/level-6/create-undead.js";
+import { Disintegrate } from "./spells/level-6/disintegrate.js";
+import { DrawmijsInstantSummons } from "./spells/level-6/drawmijs-instant-summons.js";
+import { Eyebite } from "./spells/level-6/eyebite.js";
+import { FindThePath } from "./spells/level-6/find-the-path.js";
+import { FleshToStone } from "./spells/level-6/flesh-to-stone.js";
+import { Forbiddance } from "./spells/level-6/forbiddance.js";
+import { GlobeOfInvulnerability } from "./spells/level-6/globe-of-invulnerability.js";
+import { GuardsAndWards } from "./spells/level-6/guards-and-wards.js";
+import { Harm } from "./spells/level-6/harm.js";
+import { Heal } from "./spells/level-6/heal.js";
+import { HeroesFeast } from "./spells/level-6/heroes-feast.js";
+import { MagicJar } from "./spells/level-6/magic-jar.js";
+import { MassSuggestion } from "./spells/level-6/mass-suggestion.js";
+import { MoveEarth } from "./spells/level-6/move-earth.js";
+import { OtilukesFreezingSphere } from "./spells/level-6/otilukes-freezing-sphere.js";
+import { OttosIrresistibleDance } from "./spells/level-6/ottos-irresistible-dance.js";
+import { PlanarAlly } from "./spells/level-6/planar-ally.js";
+import { ProgrammedIllusion } from "./spells/level-6/programmed-illusion.js";
+import { Sunbeam } from "./spells/level-6/sunbeam.js";
+import { TransportViaPlants } from "./spells/level-6/transport-via-plants.js";
+import { TrueSeeing } from "./spells/level-6/true-seeing.js";
 import { WallOfIce } from "./spells/level-6/wall-of-ice.js";
+import { WallOfThorns } from "./spells/level-6/wall-of-thorns.js";
+import { WindWalk } from "./spells/level-6/wind-walk.js";
+import { WordOfRecall } from "./spells/level-6/word-of-recall.js";
 
 // spells - level 7
 import { Etherealness } from "./spells/level-7/etherealness.js";
@@ -1075,7 +1105,13 @@ export class DnD5ESource {
         WallOfForce, WallOfStone, 
 
         // level 6
-        ChainLightning, WallOfIce,
+        ArcaneGate, BladeBarrier, ChainLightning, CircleOfDeath, ConjureFey,
+        Contingency, CreateUndead, Disintegrate, DrawmijsInstantSummons, Eyebite,
+        FindThePath, FleshToStone, Forbiddance, GlobeOfInvulnerability, GuardsAndWards,
+        Harm, Heal, HeroesFeast, MagicJar, MassSuggestion,
+        MoveEarth, OtilukesFreezingSphere, OttosIrresistibleDance, PlanarAlly, ProgrammedIllusion,
+        Sunbeam, TransportViaPlants, TrueSeeing, WallOfIce, WallOfThorns,
+        WindWalk, WordOfRecall, 
 
         // level 7
         Etherealness, FingerOfDeath,

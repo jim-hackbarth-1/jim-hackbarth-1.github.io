@@ -829,8 +829,17 @@ class PrintViewModel {
     }
 
     #hasArmorStealthDisadvantage(character) {
-        return character.equipment.some(
+        let stealthDisadvantage = character.equipment.some(
             e => e.isEquipped && e.properties && e.properties.some(p => p.name == "stealth-disadvantage"));
+        if (stealthDisadvantage) {
+            const hasMediumArmor = character.equipment.some(
+                e => e.isEquipped && e.properties && e.properties.some(p => p.name == "armor-type" && p.value == "medium-armor"));
+            const hasMediumArmorStealth = character.modifiers.some(m => m.target == "medium-armor-stealth");
+            if (hasMediumArmor && hasMediumArmorStealth) {
+                stealthDisadvantage = false;
+            }
+        }
+        return stealthDisadvantage;
     }
 
 }

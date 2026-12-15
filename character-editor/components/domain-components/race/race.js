@@ -140,7 +140,7 @@ class DomainRaceModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateRaceSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateRaceSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {
@@ -264,7 +264,7 @@ class DomainRaceModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateSubRaceSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateSubRaceSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {

@@ -397,7 +397,7 @@ class DomainEquipmentModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateEquipmentSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateEquipmentSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const parts = selectionModelName.split(":");
         const index = Number(parts[0].replace("inventory-", ""));
         const modelName = parts[1];

@@ -110,6 +110,8 @@ export class Paladin {
         const level = Number(character.classes.find(c => c.value == Paladin.name).level);
         if (level < 1) {
             character.removeSelection(`${Paladin.name}-skills`);
+        }
+        if (level < 2) {
             character.removeSelection(`${Paladin.name}-fighting-style`);
         }
         for (let i = level + 1; i <= 20; i++) {

@@ -449,7 +449,7 @@ class DomainAlignmentAndBackgroundModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateBackgroundSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateBackgroundSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const character = Character.currentCharacter;
         const currentValues = character.selections.find(s => s.name == selectionModelName)?.values ?? [];
         if (Utilities.areArraysEqual(currentValues, selectedOptions, ["value"])) {

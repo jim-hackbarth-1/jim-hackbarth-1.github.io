@@ -283,7 +283,7 @@ export class DomainClassAndLevelModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateClassSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateClassSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("class-", ""));
         const modelName = parts[1];
@@ -426,7 +426,7 @@ export class DomainClassAndLevelModel {
         return option.html ?? "[no detail available]";
     }
 
-    async updateSubClassSelection(selectionModelName, selectedOptions, hasDependentSelections) {
+    updateSubClassSelection = async (selectionModelName, selectedOptions, hasDependentSelections) => {
         const parts = selectionModelName.split(":");
         const classIndex = Number(parts[0].replace("sub-class-", ""));
         const modelName = parts[1];

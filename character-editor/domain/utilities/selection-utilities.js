@@ -3,7 +3,7 @@ export class SelectionUtilities {
 
     getSelection(selections, name, title, maxSelections, sources, locked, alertMessage, isOptional) {
         const currentSelections = selections.find(s => s.name == name)?.values ?? [];
-        const hasSelection = currentSelections.some(v => v.value);
+        const hasSelection = currentSelections.length > 0;
         if (!hasSelection) {
             const optionalLabel = isOptional ? "optional, " : "";
             currentSelections.push({ value: null, text: `${title} (${optionalLabel}choose ${maxSelections}) ...` });

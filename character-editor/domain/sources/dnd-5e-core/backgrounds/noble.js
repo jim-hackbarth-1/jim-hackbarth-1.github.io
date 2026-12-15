@@ -90,6 +90,20 @@ export class Noble {
 
     static applyModifiers(character, targetFilters) {
         const modifiers = [];
+
+        modifiers.push({
+            name: `${Noble.name}-skill-proficiency-history`,
+            title: "Skill proficiency",
+            value: "history",
+            target: "skill-proficiency"
+        });
+        modifiers.push({
+            name: `${Noble.name}-skill-proficiency-persuasion`,
+            title: "Skill proficiency",
+            value: "persuasion",
+            target: "skill-proficiency"
+        });
+
         let tool = null;
         const tools = character.selections.find(s => s.name == `${Noble.name}-tool-proficiency`)?.values ?? [];
         if (tools.length > 0) {

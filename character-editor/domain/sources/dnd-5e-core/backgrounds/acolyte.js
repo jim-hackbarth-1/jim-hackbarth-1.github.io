@@ -97,7 +97,7 @@ export class Acolyte {
         modifiers.push({
             name: `${Acolyte.name}-skill-proficiency-insight`,
             title: "Skill proficiency",
-            value: "medicine",
+            value: "insight",
             target: "skill-proficiency"
         });
         modifiers.push({

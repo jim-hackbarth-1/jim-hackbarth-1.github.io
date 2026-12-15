@@ -97,6 +97,20 @@ export class GuildArtisan {
 
     static applyModifiers(character, targetFilters) {
         const modifiers = [];
+
+        modifiers.push({
+            name: `${GuildArtisan.name}-skill-proficiency-insight`,
+            title: "Skill proficiency",
+            value: "insight",
+            target: "skill-proficiency"
+        });
+        modifiers.push({
+            name: `${GuildArtisan.name}-skill-proficiency-persuasion`,
+            title: "Skill proficiency",
+            value: "persuasion",
+            target: "skill-proficiency"
+        });
+
         let tool = null;
         const tools = character.selections.find(s => s.name == `${GuildArtisan.name}-tool-proficiency`)?.values ?? [];
         if (tools.length > 0) {

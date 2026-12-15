@@ -98,6 +98,20 @@ export class FolkHero {
 
     static applyModifiers(character, targetFilters) {
         const modifiers = [];
+
+        modifiers.push({
+            name: `${FolkHero.name}-skill-proficiency-animal-handling`,
+            title: "Skill proficiency",
+            value: "animal-handling",
+            target: "skill-proficiency"
+        });
+        modifiers.push({
+            name: `${FolkHero.name}-skill-proficiency-survival`,
+            title: "Skill proficiency",
+            value: "survival",
+            target: "skill-proficiency"
+        });
+
         let tool = null;
         const tools = character.selections.find(s => s.name == `${FolkHero.name}-tool-proficiency`)?.values ?? [];
         if (tools.length > 0) {

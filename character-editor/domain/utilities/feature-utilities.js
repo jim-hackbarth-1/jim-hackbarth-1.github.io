@@ -90,8 +90,12 @@ export class FeatureUtilities {
         // get attack modifiers
         let attackModifiers = [];
         const descriptions = [];
-        const attackAbilityModifier = Number(character.getAbilityScoreModifier(attackInfo.attackAbility));
-        const attackAbilityTitle = attackInfo.attackAbility.charAt(0).toUpperCase() + attackInfo.attackAbility.slice(1);
+        let attackAbilityModifier = 0;
+        let attackAbilityTitle = null;
+        if (attackInfo.attackAbility) {
+            attackAbilityModifier = Number(character.getAbilityScoreModifier(attackInfo.attackAbility));
+            attackAbilityTitle = attackInfo.attackAbility.charAt(0).toUpperCase() + attackInfo.attackAbility.slice(1);
+        }
         let saveAbilityTitle = null;
         if (attackInfo.saveAbility) {
             saveAbilityTitle = attackInfo.saveAbility.charAt(0).toUpperCase() + attackInfo.saveAbility.slice(1);

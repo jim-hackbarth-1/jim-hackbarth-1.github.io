@@ -19,9 +19,12 @@ export class RayOfSickness {
         const tempFeatures = [];
         const dcAttackInfo = character.getAttackInfo({ target: "dc", saveAbility: "constitution" });
         const dcCard = character.getSpellCard(RayOfSickness, RayOfSickness.#content, characterSpellClasses, dcAttackInfo);
-        const dcDescription = dcCard.attacks[0].description;
+        let dcDescription = "";
+        if (dcCard.attacks.length > 0) {
+            dcDescription = `(${dcCard.attacks[0].description})`;
+        }      
         const attackInfo = character.getAttackInfo(
-            { target: "to-hit", damageDice: "2d8", damageType: "poison", applyAbilityModifierToDamage: false, notes: [`(${dcDescription})`] });
+            { target: "to-hit", damageDice: "2d8", damageType: "poison", applyAbilityModifierToDamage: false, notes: [dcDescription] });
         tempFeatures.push(character.getSpellCard(RayOfSickness, RayOfSickness.#content, characterSpellClasses, attackInfo));
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";

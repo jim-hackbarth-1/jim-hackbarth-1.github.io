@@ -34,8 +34,11 @@ export class RayOfEnfeeblement {
         const tempFeatures = [];
         const dcAttackInfo = character.getAttackInfo({ target: "dc", saveAbility: "constitution" });
         const dcCard = character.getSpellCard(RayOfEnfeeblement, RayOfEnfeeblement.#content, characterSpellClasses, dcAttackInfo);
-        const dcDescription = dcCard.attacks[0].description;
-        const attackInfo = character.getAttackInfo({ target: "to-hit", notes: [`(${dcDescription})`] });
+        let dcDescription = "";
+        if (dcCard.attacks.length > 0) {
+            dcDescription = `(${dcCard.attacks[0].description})`;
+        } 
+        const attackInfo = character.getAttackInfo({ target: "to-hit", notes: [dcDescription] });
         tempFeatures.push(character.getSpellCard(RayOfEnfeeblement, RayOfEnfeeblement.#content, characterSpellClasses, attackInfo));
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";

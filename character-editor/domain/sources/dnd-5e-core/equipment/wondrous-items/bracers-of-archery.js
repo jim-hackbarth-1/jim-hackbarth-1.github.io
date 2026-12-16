@@ -10,11 +10,9 @@ export class BracersOfArchery {
     static get html() { return DnD5ESource.getEquipmentHtml(BracersOfArchery, BracersOfArchery.#content); }
 
     static get properties() {
-        return [
-            { name: "attunement" }
-        ];
-
+        return [{ name: "attunement" }];
     }
+
     static get displayProperties() {
         return ["Uncommon", "Requires attunement"];
     }

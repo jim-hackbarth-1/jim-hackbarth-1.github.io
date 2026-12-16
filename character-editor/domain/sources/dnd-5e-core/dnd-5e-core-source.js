@@ -365,6 +365,44 @@ import { HolySymbolAmulet } from "./equipment/spell-foci/holy-symbol-amulet.js";
 import { HolySymbolEmblem } from "./equipment/spell-foci/holy-symbol-emblem.js";
 import { HolySymbolReliquary } from "./equipment/spell-foci/holy-symbol-reliquary.js";
 
+// equipment - spell-foci-magical
+import { ImmovableRod } from "./equipment/spell-foci-magical/immovable-rod.js";
+import { InstrumentOfTheBards } from "./equipment/spell-foci-magical/instrument-of-the-bards.js";
+import { RodOfAbsorption } from "./equipment/spell-foci-magical/rod-of-absorption.js";
+import { RodOfAlertness } from "./equipment/spell-foci-magical/rod-of-alertness.js";
+import { RodOfLordlyMight } from "./equipment/spell-foci-magical/rod-of-lordly-might.js";
+import { RodOfResurrection } from "./equipment/spell-foci-magical/rod-of-resurrection.js";
+import { RodOfRulership } from "./equipment/spell-foci-magical/rod-of-rulership.js";
+import { RodOfSecurity } from "./equipment/spell-foci-magical/rod-of-security.js";
+import { RodOfThePactKeeper } from "./equipment/spell-foci-magical/rod-of-the-pact-keeper.js";
+import { StaffOfCharming } from "./equipment/spell-foci-magical/staff-of-charming.js";
+import { StaffOfFire } from "./equipment/spell-foci-magical/staff-of-fire.js";
+import { StaffOfFrost } from "./equipment/spell-foci-magical/staff-of-frost.js";
+import { StaffOfHealing } from "./equipment/spell-foci-magical/staff-of-healing.js";
+import { StaffOfPower } from "./equipment/spell-foci-magical/staff-of-power.js";
+import { StaffOfStriking } from "./equipment/spell-foci-magical/staff-of-striking.js";
+import { StaffOfSwarmingInsects } from "./equipment/spell-foci-magical/staff-of-swarming-insects.js";
+import { StaffOfTheAdder } from "./equipment/spell-foci-magical/staff-of-the-adder.js";
+import { StaffOfTheMagi } from "./equipment/spell-foci-magical/staff-of-the-magi.js";
+import { StaffOfThePython } from "./equipment/spell-foci-magical/staff-of-the-python.js";
+import { StaffOfTheWoodlands } from "./equipment/spell-foci-magical/staff-of-the-woodlands.js";
+import { StaffOfThunderAndLightning } from "./equipment/spell-foci-magical/staff-of-thunder-and-lightning.js";
+import { StaffOfWithering } from "./equipment/spell-foci-magical/staff-of-withering.js";
+import { TentacleRod } from "./equipment/spell-foci-magical/tentacle-rod.js";
+import { WandOfBinding } from "./equipment/spell-foci-magical/wand-of-binding.js";
+import { WandOfEnemyDetection } from "./equipment/spell-foci-magical/wand-of-enemy-detection.js";
+import { WandOfFear } from "./equipment/spell-foci-magical/wand-of-fear.js";
+import { WandOfFireballs } from "./equipment/spell-foci-magical/wand-of-fireballs.js";
+import { WandOfLightningBolts } from "./equipment/spell-foci-magical/wand-of-lightning-bolts.js";
+import { WandOfMagicDetection } from "./equipment/spell-foci-magical/wand-of-magic-detection.js";
+import { WandOfMagicMissiles } from "./equipment/spell-foci-magical/wand-of-magic-missiles.js";
+import { WandOfParalysis } from "./equipment/spell-foci-magical/wand-of-paralysis.js";
+import { WandOfPolymorph } from "./equipment/spell-foci-magical/wand-of-polymorph.js";
+import { WandOfSecrets } from "./equipment/spell-foci-magical/wand-of-secrets.js";
+import { WandOfTheWarMage } from "./equipment/spell-foci-magical/wand-of-the-war-mage.js";
+import { WandOfWeb } from "./equipment/spell-foci-magical/wand-of-web.js";
+import { WandOfWonder } from "./equipment/spell-foci-magical/wand-of-wonder.js";
+
 // equipment - tools
 import { AlchemistsSupplies } from "./equipment/tools/alchemists-supplies.js";
 import { Bagpipes } from "./equipment/tools/bagpipes.js";
@@ -773,8 +811,12 @@ import { WordOfRecall } from "./spells/level-6/word-of-recall.js";
 // spells - level 7
 import { Etherealness } from "./spells/level-7/etherealness.js";
 import { FingerOfDeath } from "./spells/level-7/finger-of-death.js";
+import { FireStorm } from "./spells/level-7/fire-storm.js";
+import { PlaneShift } from "./spells/level-7/plane-shift.js";
+import { Resurrection } from "./spells/level-7/resurrection.js";
 
 // spells - level 8
+import { ControlWeather } from "./spells/level-8/control-weather.js";
 import { DominateMonster } from "./spells/level-8/dominate-monster.js";
 
 // spells - level 9
@@ -982,6 +1024,16 @@ export class DnD5ESource {
         DruidicFocusMistletoe, DruidicFocusStaff, DruidicFocusTotem, DruidicFocusWand, HolySymbolAmulet,
         HolySymbolEmblem, HolySymbolReliquary,
 
+        // spell-foci-magical
+        ImmovableRod, InstrumentOfTheBards, RodOfAbsorption, RodOfAlertness, RodOfLordlyMight,
+        RodOfResurrection, RodOfRulership, RodOfSecurity, RodOfThePactKeeper, StaffOfCharming,
+        StaffOfFire, StaffOfFrost, StaffOfHealing, StaffOfPower, StaffOfStriking,
+        StaffOfSwarmingInsects, StaffOfTheAdder, StaffOfTheMagi, StaffOfThePython, StaffOfTheWoodlands,
+        StaffOfThunderAndLightning, StaffOfWithering, TentacleRod, WandOfBinding, WandOfEnemyDetection,
+        WandOfFear, WandOfFireballs, WandOfLightningBolts, WandOfMagicDetection, WandOfMagicMissiles,
+        WandOfParalysis, WandOfPolymorph, WandOfSecrets, WandOfTheWarMage, WandOfWeb,
+        WandOfWonder,
+
         // tools
         AlchemistsSupplies, Bagpipes, BrewersSupplies, CalligraphersSupplies, CarpentersTools, 
         CartographersTools, CobblersTools, CooksUtensils, DisguiseKit, Drum, 
@@ -1114,10 +1166,10 @@ export class DnD5ESource {
         WindWalk, WordOfRecall, 
 
         // level 7
-        Etherealness, FingerOfDeath,
+        Etherealness, FingerOfDeath, FireStorm, PlaneShift, Resurrection,
 
         // level 8
-        DominateMonster,
+        ControlWeather, DominateMonster,
 
         // level 9
         AstralProjection, Wish

@@ -4,7 +4,7 @@ import { DnD5ESource } from "../../dnd-5e-core-source.js";
 export class ThievesTools {
 
     static get name() { return "thieves-tools"; }
-    static get title() { return "Thieve's Tools"; }
+    static get title() { return "Thieves' Tools"; }
     static get category() { return "tools"; }
     static get canBeEquipped() { return true; }
     static get html() { return DnD5ESource.getEquipmentHtml(ThievesTools, ThievesTools.#content); }

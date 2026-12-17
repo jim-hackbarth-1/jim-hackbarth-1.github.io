@@ -18,7 +18,6 @@ export class RangerPartisan {
     }
 
     static getSelections(character, classIndex) {
-        // lvl 3 and lvl 7: tinker’s tools, smith’s tools, leatherworker’s tools, thieves’ tools, or the poisoner’s kit.
         const selections = [];
         const level = Number(character.classes.find(c => c.value == "ranger").level);
         if (level >= 3) {

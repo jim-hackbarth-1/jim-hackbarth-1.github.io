@@ -184,7 +184,7 @@ export class FighterEldritchKnight {
 
     static getSpellCastingInfo(character, allSpells, classSpellCastingInfo) {
         const level = Number(character.classes.find(c => c.value == "fighter").level);
-        if (!level) {
+        if (level < 3) {
             return null;
         }
         const maxSpellLevel = FighterEldritchKnight.#getMaxSpellLevel(level);
@@ -247,14 +247,14 @@ export class FighterEldritchKnight {
                 character.selections, selectionName, "Spells", spellCount, [{ name: "spells" }], alertMessage ? true : false, alertMessage);
         }
         let replacedSpell = null;
-        if (canReplace && level > 1) {
+        if (canReplace && level > 3) {
             selectionName = `${FighterEldritchKnight.name}-level-${level}-replaced-spell`;
             alertMessage = FighterEldritchKnight.#getReplacedSpellAlertMessage(character, selectionName, spellSelectionInfo);
             replacedSpell = FighterEldritchKnight.#getSelection(
                 character.selections, selectionName, "Replaced spell", 1, [{ name: "spells" }], alertMessage ? true : false, alertMessage, true);
         }
         let replacementSpell = null;
-        if (canReplace && level > 1) {
+        if (canReplace && level > 3) {
             let hasReplacedSelection = false;
             let replacedSelections = character.selections.find(s => s.name == `${FighterEldritchKnight.name}-level-${level}-replaced-spell`)?.values ?? [];
             if (replacedSelections.length == 1 && replacedSelections[0].value) {
@@ -335,7 +335,8 @@ export class FighterEldritchKnight {
                 const allSchoolSelectionNames = [
                     `${FighterEldritchKnight.name}-level-3-spell-any-school`,
                     `${FighterEldritchKnight.name}-level-8-spells`,
-                    `${FighterEldritchKnight.name}-level-14-spells`
+                    `${FighterEldritchKnight.name}-level-14-spells`,
+                    `${FighterEldritchKnight.name}-level-20-spells`
                 ];
                 if (allSchoolSelectionNames.includes(replacedSpellSelectionName)) {
                     allSchoolReplacement = true;

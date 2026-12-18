@@ -26,7 +26,20 @@ export class HalflingStout {
     }
 
     static applyModifiers(character, targetFilters) {
-
+        const modifiers = [];
+        modifiers.push({
+            name: `${HalflingStout.name}-ability-score-modifier-constitution`,
+            title: "Ability score",
+            value: 1,
+            target: "ability-score:constitution"
+        });
+        for (const modifier of modifiers) {
+            if (targetFilters.includeTarget(modifier.target)) {
+                modifier.sourcePropertyName = "sub-race";
+                modifier.sourcePropertyValue = HalflingStout.name;
+                character.addModifier(modifier);
+            }
+        }
     }
 
     static applyFeatures(features, character) {

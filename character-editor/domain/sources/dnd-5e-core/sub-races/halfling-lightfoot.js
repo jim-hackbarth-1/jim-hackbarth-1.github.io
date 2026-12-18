@@ -26,7 +26,20 @@ export class HalflingLightfoot {
     }
 
     static applyModifiers(character, targetFilters) {
-
+        const modifiers = [];
+        modifiers.push({
+            name: `${HalflingLightfoot.name}-ability-score-modifier-charisma`,
+            title: "Ability score",
+            value: 1,
+            target: "ability-score:charisma"
+        });
+        for (const modifier of modifiers) {
+            if (targetFilters.includeTarget(modifier.target)) {
+                modifier.sourcePropertyName = "sub-race";
+                modifier.sourcePropertyValue = HalflingLightfoot.name;
+                character.addModifier(modifier);
+            }
+        }
     }
 
     static applyFeatures(features, character) {

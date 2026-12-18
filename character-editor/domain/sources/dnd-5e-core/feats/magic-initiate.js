@@ -25,7 +25,6 @@ export class MagicInitiate {
             selections.push(character.getSelection(
                 character.selections, `${MagicInitiate.name}-spell`, "Spell", 1, [{ name: "spells" }]));
         }
-
         return selections;
     }
 
@@ -131,5 +130,5 @@ export class MagicInitiate {
         { name: "sorcerer", title: "Sorcerer", ability: "charisma" },
         { name: "warlock", title: "Warlock", ability: "charisma" },
         { name: "wizard", title: "Wizard", ability: "intelligence" }
-    ]
+    ];
 }

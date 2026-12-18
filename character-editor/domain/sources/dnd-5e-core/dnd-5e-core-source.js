@@ -259,6 +259,7 @@ import { DragonScaleMailArmor } from "./equipment/armor-magical/dragon-scale-mai
 import { DwarvenPlateArmor } from "./equipment/armor-magical/dwarven-plate.js";
 import { EfreetiChainMail } from "./equipment/armor-magical/efreeti-chain.js";
 import { ElvenChain } from "./equipment/armor-magical/elven-chain.js";
+import { GlamouredStuddedLeather } from "./equipment/armor-magical/glamoured-studded-leather.js";
 import { MagicArmor } from "./equipment/armor-magical/magic-armor.js";
 import { MagicShield } from "./equipment/armor-magical/magic-shield.js";
 import { MarinersArmor } from "./equipment/armor-magical/mariners-armor.js";
@@ -809,11 +810,26 @@ import { WindWalk } from "./spells/level-6/wind-walk.js";
 import { WordOfRecall } from "./spells/level-6/word-of-recall.js";
 
 // spells - level 7
+import { ConjureCelestial } from "./spells/level-7/conjure-celestial.js";
+import { DelayedBlastFireball } from "./spells/level-7/delayed-blast-fireball.js";
+import { DivineWord } from "./spells/level-7/divine-word.js";
 import { Etherealness } from "./spells/level-7/etherealness.js";
 import { FingerOfDeath } from "./spells/level-7/finger-of-death.js";
 import { FireStorm } from "./spells/level-7/fire-storm.js";
+import { Forcecage } from "./spells/level-7/forcecage.js";
+import { MirageArcane } from "./spells/level-7/mirage-arcane.js";
+import { MordenkainensMagnificentMansion } from "./spells/level-7/mordenkainens-magnificent-mansion.js";
+import { MordenkainensSword } from "./spells/level-7/mordenkainens-sword.js";
 import { PlaneShift } from "./spells/level-7/plane-shift.js";
+import { PrismaticSpray } from "./spells/level-7/prismatic-spray.js";
+import { ProjectImage } from "./spells/level-7/project-image.js";
+import { Regenerate } from "./spells/level-7/regenerate.js";
 import { Resurrection } from "./spells/level-7/resurrection.js";
+import { ReverseGravity } from "./spells/level-7/reverse-gravity.js";
+import { Sequester } from "./spells/level-7/sequester.js";
+import { Simulacrum } from "./spells/level-7/simulacrum.js";
+import { Symbol } from "./spells/level-7/symbol.js";
+import { Teleport } from "./spells/level-7/teleport.js";
 
 // spells - level 8
 import { ControlWeather } from "./spells/level-8/control-weather.js";
@@ -991,8 +1007,8 @@ export class DnD5ESource {
         // armor-magical
         AdamantineArmor, AnimatedShield, ArmorOfInvulnerability, ArmorOfResistance, ArmorOfVulnerability,
         ArrowCatchingShield, DemonArmor, DragonScaleMailArmor, DwarvenPlateArmor, EfreetiChainMail,
-        ElvenChain, MagicArmor, MagicShield, MarinersArmor, MithralArmor,
-        PlateArmorOfEtherealness, SentinelShield, ShieldOfMissileAttraction, SpellguardShield,
+        ElvenChain, GlamouredStuddedLeather, MagicArmor, MagicShield, MarinersArmor,
+        MithralArmor, PlateArmorOfEtherealness, SentinelShield, ShieldOfMissileAttraction, SpellguardShield,
 
         // mounts-and-vehicles
         Barding, BitAndBridle, Camel, Carriage, Cart,
@@ -1166,7 +1182,10 @@ export class DnD5ESource {
         WindWalk, WordOfRecall, 
 
         // level 7
-        Etherealness, FingerOfDeath, FireStorm, PlaneShift, Resurrection,
+        ConjureCelestial, DelayedBlastFireball, DivineWord, Etherealness, FingerOfDeath,
+        FireStorm, Forcecage, MirageArcane, MordenkainensMagnificentMansion, MordenkainensSword,
+        PlaneShift, PrismaticSpray, ProjectImage, Regenerate, Resurrection,
+        ReverseGravity, Sequester, Simulacrum, Symbol, Teleport, 
 
         // level 8
         ControlWeather, DominateMonster,

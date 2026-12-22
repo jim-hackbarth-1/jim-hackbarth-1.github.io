@@ -133,7 +133,7 @@ export class Sorcerer {
                 target: "spell-casting-class"
             });
             modifiers.push({
-                name: `${Ranger.name}-multiclass-spellcaster-level`,
+                name: `${Sorcerer.name}-multiclass-spellcaster-level`,
                 title: "Multiclass spell caster level",
                 value: level,
                 target: "multiclass-spellcaster-level"

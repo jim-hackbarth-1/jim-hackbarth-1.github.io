@@ -25,7 +25,14 @@ export class SavageAttacker {
     }
 
     static applyFeatures(features, character, classIndex, level) {
-
+        const tempFeatures = [];
+        tempFeatures.push(character.getFeatureCard(SavageAttacker.name, SavageAttacker.title, SavageAttacker.#content));
+        for (const feature of tempFeatures) {
+            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyValue = SavageAttacker.name;
+            feature.cardSource = `${SavageAttacker.title} (Feat)`;
+            features.push(feature);
+        }
     }
 
     static applySpells(spells, character, classIndex, level) {
@@ -34,7 +41,7 @@ export class SavageAttacker {
 
     static #content = `
         <p>
-            [Feat content here]
+            Once per turn when you roll damage for a melee weapon attack, you can reroll the weapon's damage dice and use either total.
         </p>
     `;
 }

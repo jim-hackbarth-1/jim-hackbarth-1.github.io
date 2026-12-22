@@ -132,6 +132,12 @@ export class Sorcerer {
                 value: `${Sorcerer.name}:charisma`,
                 target: "spell-casting-class"
             });
+            modifiers.push({
+                name: `${Ranger.name}-multiclass-spellcaster-level`,
+                title: "Multiclass spell caster level",
+                value: level,
+                target: "multiclass-spellcaster-level"
+            });
         }
 
         if (Number(classIndex) == 0) {
@@ -351,7 +357,14 @@ export class Sorcerer {
         if (!level) {
             return null;
         }
-        const maxSpellLevel = Sorcerer.#getMaxSpellLevel(level);
+        const isMultiClassSpellCaster = character.isMultiClassSpellCaster();
+        let maxSpellLevel = 1;
+        if (isMultiClassSpellCaster) {
+            maxSpellLevel = character.getMultiClassMaxSpellLevel();
+        }
+        else {
+            maxSpellLevel = Sorcerer.#getMaxSpellLevel(level);
+        }
         const spellSelectionInfo = character.getSpellSelectionInfo(Sorcerer.name);
         const replacedSpells = spellSelectionInfo.filter(i => i.isReplacedSpellSelection).map(i => i.spell.value);
         let selectedSpells = spellSelectionInfo
@@ -360,7 +373,13 @@ export class Sorcerer {
         selectedSpells = allSpells.filter(s => selectedSpells.includes(s.name));
         const spellLevels = [];
         for (let i = 1; i <= maxSpellLevel; i++) {
-            const spellLevelSlots = Sorcerer.#getSlotsForSpellLevel(level, i);
+            let spellLevelSlots = 0;
+            if (isMultiClassSpellCaster) {
+                spellLevelSlots = character.getMulticlassSpellSlotsForSpellLevel(i);
+            }
+            else {
+                spellLevelSlots = Sorcerer.#getSlotsForSpellLevel(level, i);
+            }
             const levelSpells = selectedSpells.filter(s => s.level == i).map(s => ({ title: s.title, alwaysPrepared: true }));
             spellLevels.push({
                 level: i,

@@ -119,6 +119,12 @@ export class Druid {
                 target: "spell-casting-class"
             });
             modifiers.push({
+                name: `${Druid.name}-multiclass-spellcaster-level`,
+                title: "Multiclass spell caster level",
+                value: level,
+                target: "multiclass-spellcaster-level"
+            });
+            modifiers.push({
                 name: `${Druid.name}-armor-proficiency-light-armor`,
                 title: "Armor proficiency",
                 value: "light-armor",
@@ -347,7 +353,14 @@ export class Druid {
         if (!level) {
             return null;
         }
-        const maxSpellLevel = Druid.#getMaxSpellLevel(level);
+        const isMultiClassSpellCaster = character.isMultiClassSpellCaster();
+        let maxSpellLevel = 1;
+        if (isMultiClassSpellCaster) {
+            maxSpellLevel = character.getMultiClassMaxSpellLevel();
+        }
+        else {
+            maxSpellLevel = Druid.#getMaxSpellLevel(level);
+        }
         const spellSelectionInfo = character.getSpellSelectionInfo(Druid.name);
         const replacedSpells = [];
         let selectedSpells = spellSelectionInfo
@@ -356,7 +369,13 @@ export class Druid {
         selectedSpells = allSpells.filter(s => selectedSpells.includes(s.name));
         const spellLevels = [];
         for (let i = 1; i <= maxSpellLevel; i++) {
-            const spellLevelSlots = Druid.#getSlotsForSpellLevel(level, i);
+            let spellLevelSlots = 0;
+            if (isMultiClassSpellCaster) {
+                spellLevelSlots = character.getMulticlassSpellSlotsForSpellLevel(i);
+            }
+            else {
+                spellLevelSlots = Druid.#getSlotsForSpellLevel(level, i);
+            }
             const levelSpells = selectedSpells.filter(s => s.level == i).map(s => ({ title: s.title, alwaysPrepared: false }));
             spellLevels.push({
                 level: i,

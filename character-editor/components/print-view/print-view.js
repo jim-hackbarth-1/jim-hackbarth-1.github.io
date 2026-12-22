@@ -641,9 +641,9 @@ class PrintViewModel {
                 </div>
                 <div id="spells-col-${displayColumn}-placeholder"></div>
             `;
-            this.#kitElement.querySelector(`#spells-col-${displayColumn}`).innerHTML = html;
-            return hasSpellCastingInfo;
+            this.#kitElement.querySelector(`#spells-col-${displayColumn}`).innerHTML = html;       
         }
+        return hasSpellCastingInfo;
     }
 
     #getEquipmentCardHtml(character) {

@@ -526,6 +526,79 @@ export class Character {
         return bonus;
     }
 
+    isMultiClassSpellCaster() {
+        const modifiers = this.modifiers
+            .filter(m => m.target == "multiclass-spellcaster-level");
+        return (modifiers.length > 1);
+    }
+
+    getMultiClassMaxSpellLevel() {
+        const spellCasterLevel = this.modifiers
+            .filter(m => m.target == "multiclass-spellcaster-level")
+            .map(m => Number(m.value))
+            .reduce((a, b) => a + b, 0);
+        const slot = Character.multiClassSpellSlots.find(ss => ss.level == spellCasterLevel);
+        if (slot) {
+            return Math.max(...slot.spellLevels.map(sl => Number(sl.spellLevel)));
+        }
+        return 1;
+    }
+
+    getMulticlassSpellSlotsForSpellLevel(spellLevel) {
+        const spellCasterLevel = this.modifiers
+                .filter(m => m.target == "multiclass-spellcaster-level")
+                .map(m => Number(m.value))
+                .reduce((a, b) => a + b, 0);
+        const slot = Character.multiClassSpellSlots.find(ss => ss.level == spellCasterLevel);
+        if (slot) {
+            return slot.spellLevels.find(sl => sl.spellLevel == spellLevel)?.slots ?? 0;
+        }
+        return 0;
+    }
+
+    static #multiClassSpellSlots;
+    static get multiClassSpellSlots() {
+        if (!Character.#multiClassSpellSlots) {
+            const spellSlots = [];
+            spellSlots.push(Character.#addSpellLevel(1, [2]));
+            spellSlots.push(Character.#addSpellLevel(2, [3]));
+            spellSlots.push(Character.#addSpellLevel(3, [4, 2]));
+            spellSlots.push(Character.#addSpellLevel(4, [4, 3]));
+            spellSlots.push(Character.#addSpellLevel(5, [4, 3, 2]));
+            spellSlots.push(Character.#addSpellLevel(6, [4, 3, 3]));
+            spellSlots.push(Character.#addSpellLevel(7, [4, 3, 3, 1]));
+            spellSlots.push(Character.#addSpellLevel(8, [4, 3, 3, 2]));
+            spellSlots.push(Character.#addSpellLevel(9, [4, 3, 3, 3, 1]));
+            spellSlots.push(Character.#addSpellLevel(10, [4, 3, 3, 3, 2]));
+            spellSlots.push(Character.#addSpellLevel(11, [4, 3, 3, 3, 2, 1]));
+            spellSlots.push(Character.#addSpellLevel(12, [4, 3, 3, 3, 2, 1]));
+            spellSlots.push(Character.#addSpellLevel(13, [4, 3, 3, 3, 2, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(14, [4, 3, 3, 3, 2, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(15, [4, 3, 3, 3, 2, 1, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(16, [4, 3, 3, 3, 2, 1, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(17, [4, 3, 3, 3, 2, 1, 1, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(18, [4, 3, 3, 3, 3, 1, 1, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(19, [4, 3, 3, 3, 3, 2, 1, 1, 1]));
+            spellSlots.push(Character.#addSpellLevel(20, [4, 3, 3, 3, 3, 2, 2, 1, 1]));
+            Character.#multiClassSpellSlots = spellSlots;
+        }
+        return Character.#multiClassSpellSlots;
+    }
+
+    static #addSpellLevel(level, spellLevelsIn) {
+        const spellLevels = [];
+        for (let i = 0; i < spellLevelsIn.length; i++) {
+            spellLevels.push({
+                spellLevel: i + 1,
+                slots: spellLevelsIn[i]
+            })
+        }
+        return {
+            level: level,
+            spellLevels: spellLevels
+        };
+    }
+
     toJSON() {
         return {
             sources: this.sources,

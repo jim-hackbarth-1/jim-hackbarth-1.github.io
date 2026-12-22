@@ -125,6 +125,12 @@ export class Paladin {
             target: "spell-casting-class"
         });
         modifiers.push({
+            name: `${Paladin.name}-multiclass-spellcaster-level`,
+            title: "Multiclass spell caster level",
+            value: Math.floor(level/2),
+            target: "multiclass-spellcaster-level"
+        });
+        modifiers.push({
             name: `${Paladin.name}-armor-proficiency-light-armor`,
             title: "Armor proficiency",
             value: "light-armor",
@@ -486,7 +492,14 @@ export class Paladin {
         if (level < 3) {
             return null;
         }
-        const maxSpellLevel = Paladin.#getMaxSpellLevel(level);
+        const isMultiClassSpellCaster = character.isMultiClassSpellCaster();
+        let maxSpellLevel = 1;
+        if (isMultiClassSpellCaster) {
+            maxSpellLevel = character.getMultiClassMaxSpellLevel();
+        }
+        else {
+            maxSpellLevel = Paladin.#getMaxSpellLevel(level);
+        }
         const spellSelectionInfo = character.getSpellSelectionInfo(Paladin.name);
         const replacedSpells = [];
         let selectedSpells = spellSelectionInfo
@@ -495,7 +508,13 @@ export class Paladin {
         selectedSpells = allSpells.filter(s => selectedSpells.includes(s.name));
         const spellLevels = [];
         for (let i = 1; i <= maxSpellLevel; i++) {
-            const spellLevelSlots = Paladin.#getSlotsForSpellLevel(level, i);
+            let spellLevelSlots = 0;
+            if (isMultiClassSpellCaster) {
+                spellLevelSlots = character.getMulticlassSpellSlotsForSpellLevel(i);
+            }
+            else {
+                spellLevelSlots = Paladin.#getSlotsForSpellLevel(level, i);
+            }
             const levelSpells = selectedSpells.filter(s => s.level == i).map(s => ({ title: s.title, alwaysPrepared: false }));
             spellLevels.push({
                 level: i,

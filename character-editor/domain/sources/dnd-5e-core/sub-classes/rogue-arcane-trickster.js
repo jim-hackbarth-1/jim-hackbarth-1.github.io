@@ -66,6 +66,12 @@ export class RogueArcaneTrickster {
                 value: `wizard:intelligence`,
                 target: "spell-casting-class"
             });
+            modifiers.push({
+                name: `${RogueArcaneTrickster.name}-multiclass-spellcaster-level`,
+                title: "Multiclass spell caster level",
+                value: Math.floor(level / 3),
+                target: "multiclass-spellcaster-level"
+            });
         }
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
@@ -159,13 +165,26 @@ export class RogueArcaneTrickster {
         if (level < 3) {
             return null;
         }
-        const maxSpellLevel = RogueArcaneTrickster.#getMaxSpellLevel(level);
+        const isMultiClassSpellCaster = character.isMultiClassSpellCaster();
+        let maxSpellLevel = 1;
+        if (isMultiClassSpellCaster) {
+            maxSpellLevel = character.getMultiClassMaxSpellLevel();
+        }
+        else {
+            maxSpellLevel = RogueArcaneTrickster.#getMaxSpellLevel(level);
+        }
         const spellSelectionInfo = RogueArcaneTrickster.#getSpellSelectionInfo(character);
         let selectedSpells = spellSelectionInfo.map(i => i.spell.value);
         selectedSpells = allSpells.filter(s => selectedSpells.includes(s.name));
         const spellLevels = [];
         for (let i = 1; i <= maxSpellLevel; i++) {
-            const spellLevelSlots = RogueArcaneTrickster.#getSlotsForSpellLevel(level, i);
+            let spellLevelSlots = 0;
+            if (isMultiClassSpellCaster) {
+                spellLevelSlots = character.getMulticlassSpellSlotsForSpellLevel(i);
+            }
+            else {
+                spellLevelSlots = RogueArcaneTrickster.#getSlotsForSpellLevel(level, i);
+            }
             const levelSpells = selectedSpells.filter(s => s.level == i).map(s => ({ title: s.title, alwaysPrepared: true }));
             spellLevels.push({
                 level: i,

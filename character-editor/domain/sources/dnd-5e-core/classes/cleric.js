@@ -193,7 +193,7 @@ export class Cleric {
                 channelDivinityUses = 2;
             }
             if (level >= 18) {
-                channelDivinityUses = 2;
+                channelDivinityUses = 3;
             }
             const channelDivinityUseLabel = (channelDivinityUses == 1) ? "1 time" : `${channelDivinityUses} times`;
             const channelDivinityHtml = `

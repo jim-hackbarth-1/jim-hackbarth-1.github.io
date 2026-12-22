@@ -200,7 +200,7 @@ class DomainAbilityScoresAndHitPointsModel {
         const hpModifiers = character.modifiers.filter(m => m.target == "hit-points");
         for (const modifier of hpModifiers) {
             rows.push({
-                feature: `Feat: ${modifier.title}`,
+                feature: `Feature: ${modifier.title}`,
                 modifiedHitPoints: `= ${modifier.value}`
             });
         }

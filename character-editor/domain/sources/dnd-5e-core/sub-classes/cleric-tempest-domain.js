@@ -106,14 +106,14 @@ export class ClericTempestDomain {
                 `${ClericTempestDomain.name}-destructive-wrath`, "Channel Divinity: Destructive Wrath", destructiveWrathHtml));
         }
 
-        // Thunderous Strike
+        // Thunderbolt Strike
         if (level >= 6) {
-            const thunderousStrikeHtml = `
+            const thunderboltStrikeHtml = `
                 <p>
                     When you deal lightning damage to a Large or smaller creature, you can also push it up to 10 feet away from you.
                 </p>
             `;
-            tempFeatures.push(character.getFeatureCard(`${ClericTempestDomain.name}-thunderous-strike`, "Thunderous Strike", thunderousStrikeHtml));
+            tempFeatures.push(character.getFeatureCard(`${ClericTempestDomain.name}-thunderbolt-strike`, "Thunderbolt Strike", thunderboltStrikeHtml));
         }
 
         // Divine Strike

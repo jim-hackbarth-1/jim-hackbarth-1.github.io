@@ -27,6 +27,13 @@ export class MonkWayOfTheFourElements {
                 const currentSelections = selectionInfo
                     .filter(i => i.selectedLevel == level && !i.isReplacement)
                     .map(i => ({ value: i.value, text: i.text }));
+                if (currentSelections.length == 0) {
+                    let selectionText = `Elemental Discipline - Level ${level} (choose 1) ...`;
+                    if (level == 3) {
+                        selectionText = `Elemental Discipline - Level ${level} (choose 2) ...`;
+                    }
+                    currentSelections.push({ value: null, text: selectionText });
+                }
                 let lockedByReplacement = false;
                 if (level >= 6 && currentSelections.length > 0 && currentSelections[0].value) {
                     const currentSelection = currentSelections[0].value;
@@ -46,11 +53,19 @@ export class MonkWayOfTheFourElements {
                     const currentReplacedSelections = selectionInfo
                         .filter(i => i.replacedLevel == level)
                         .map(i => ({ value: i.value, text: i.text }));
+                    if (currentReplacedSelections.length == 0) {
+                        currentReplacedSelections.push(
+                            { value: null, text: `Elemental Discipline Replaced - Level ${level} (optional, choose 1) ...` });
+                    }
                     const currentReplacementSelections = selectionInfo
                         .filter(i => i.selectedLevel == level && i.isReplacement)
                         .map(i => ({ value: i.value, text: i.text }));
-                    const replacedLocked = currentReplacementSelections.length > 0;
-                    const replacementLocked = currentReplacedSelections.length == 0;
+                    if (currentReplacementSelections.length == 0) {
+                        currentReplacementSelections.push(
+                            { value: null, text: `Elemental Discipline Replacement - Level ${level} (optional, choose 1) ...` });
+                    }
+                    const replacedLocked = currentReplacementSelections.length > 0 && currentReplacementSelections[0].value;
+                    const replacementLocked = currentReplacedSelections.length == 0 || !currentReplacedSelections[0].value;
                     selections.push({
                         name: `${MonkWayOfTheFourElements.name}-elemental-discipline-replaced-level-${level}`,
                         title: `Elemental Discipline Replaced - Level ${level} (optional)`,
@@ -198,7 +213,7 @@ export class MonkWayOfTheFourElements {
             if (level == 3 && discipline.name == "elemental-attunement") {
                 isSelected = true;
                 isDisabled = true;
-                disabledReason = "Disabled: Required selection at level 3"
+                disabledReason = "Disabled: Required selection at level 3";
             }
 
             // is selected elsewhere

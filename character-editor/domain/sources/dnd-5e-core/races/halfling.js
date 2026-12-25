@@ -21,6 +21,10 @@ export class Halfling {
         return "small";
     }
 
+    static get hasFeat() {
+        return false;
+    }
+
     static getSelections(character) {
         return [];
     }

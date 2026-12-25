@@ -126,6 +126,13 @@ export class SorcererChanneler {
         // Arts
         const characterLevel = Number(character.classes.find(c => c.value == "sorcerer").level);
         const conModifier = Number(character.getAbilityScoreModifier("constitution"));
+        let conModifierLabel = `+ ${conModifier}`;
+        if (conModifier == 0) {
+            conModifierLabel = "";
+        }
+        if (conModifier < 0) {
+            conModifierLabel = `- ${Math.abs(conModifier)}`;
+        }
         const selections = SorcererChanneler.#getSelectionInfo(character).filter(s => !s.replacedLevel);
         for (const selection of selections) {
             const art = SorcererChanneler.#arts.find(d => d.name == selection.value);
@@ -138,7 +145,7 @@ export class SorcererChanneler {
                 content = content.replace("d20 + sorcerer level – spellcaster level", `d20 + ${characterLevel} – spellcaster level`);
             }
             if (art.applyConModifier) {
-                content = content.replace("Constitution modifier", conModifier);
+                content = content.replace("+ Constitution modifier", conModifierLabel);
             }
             tempFeatures.push(character.getFeatureCard(
                 `${SorcererChanneler.name}-art-${art.name}`, art.title, content, SorcererChanneler.title, attackInfo));

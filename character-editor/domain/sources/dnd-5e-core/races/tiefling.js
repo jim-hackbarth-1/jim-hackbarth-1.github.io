@@ -21,6 +21,10 @@ export class Tiefling {
         return "medium";
     }
 
+    static get hasFeat() {
+        return false;
+    }
+
     static getSelections(character) {
         return [];
     }

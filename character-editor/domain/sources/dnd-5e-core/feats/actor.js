@@ -12,15 +12,15 @@ export class Actor {
         return { prerequisitesMet: true, text: null };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         return [];
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         return [];
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
         modifiers.push(
         {
@@ -31,25 +31,25 @@ export class Actor {
         });
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = Actor.name;
                 character.addModifier(modifier);
             }
         }
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(Actor.name, Actor.title, Actor.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = Actor.name;
             feature.cardSource = `${Actor.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
 
     }
 

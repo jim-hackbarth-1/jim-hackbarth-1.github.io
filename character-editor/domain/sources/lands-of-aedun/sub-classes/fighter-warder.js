@@ -56,7 +56,6 @@ export class FighterWarder {
                         selectedElsewhereValues.push(item.values[0]);
                     }
                 }
-                console.log(selectedElsewhere);
                 let title = `Ward creature type - level ${i} (choose 1) ...`;
                 return character.getSelectionOptions(wardCreatureTypes, selectedValues, selectedElsewhereValues, title);
             }   

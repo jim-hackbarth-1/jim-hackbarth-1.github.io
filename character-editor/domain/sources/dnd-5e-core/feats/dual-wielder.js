@@ -12,18 +12,16 @@ export class DualWielder {
         return { prerequisitesMet: true, text: null };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         return [];
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         return [];
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
-
-        //You gain a +1 bonus to AC while you are wielding a separate melee weapon in each hand.
         const meleeWeaponTypes = ["simple-melee", "martial-melee"];
         const meleeWeapons = [];
         for (let i = 0; i < character.equipment.length; i++) {
@@ -46,7 +44,6 @@ export class DualWielder {
             });
         }
 
-        //You can use two-weapon fighting even when the one-handed melee weapons you are wielding aren't light.
         if (meleeWeapons.length > 0) {
             modifiers.push({
                 name: `${DualWielder.name}-off-hand`,
@@ -64,7 +61,7 @@ export class DualWielder {
 
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = DualWielder.name;
                 character.addModifier(modifier);
             }
@@ -72,18 +69,18 @@ export class DualWielder {
  
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(DualWielder.name, DualWielder.title, DualWielder.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = DualWielder.name;
             feature.cardSource = `${DualWielder.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
 
     }
 

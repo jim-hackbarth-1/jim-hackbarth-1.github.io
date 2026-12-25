@@ -21,6 +21,10 @@ export class Dragonborn {
         return "medium";
     }
 
+    static get hasFeat() {
+        return false;
+    }
+
     static getSelections(character) { 
         const selections = [];
         selections.push(character.getSelection(

@@ -16,16 +16,16 @@ export class ElementalAdept {
         return { prerequisitesMet: false, text: "Ability to cast a spell required" };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         const selections = [];
         selections.push(character.getSelection(
-            character.selections, `${ElementalAdept.name}-class-index-${classIndex}-level-${level}-damage-type`, "Damage type", 1));
+            character.selections, `${ElementalAdept.name}-${sourcePropertyName}-damage-type`, "Damage type", 1));
         return selections;
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         let options = [];
-        if (selectionName == `${ElementalAdept.name}-class-index-${classIndex}-level-${level}-damage-type`) {
+        if (selectionName == `${ElementalAdept.name}-${sourcePropertyName}-damage-type`) {
             const damageTypes = [
                 { name: "acid", title: "Acid" },
                 { name: "cold", title: "Cold" },
@@ -49,15 +49,15 @@ export class ElementalAdept {
         return options;
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
 
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         let damageType = null;
         const values = character.selections.find(
-            s => s.name == `${ElementalAdept.name}-class-index-${classIndex}-level-${level}-damage-type`)?.values ?? [];
+            s => s.name == `${ElementalAdept.name}-${sourcePropertyName}-damage-type`)?.values ?? [];
         if (values.length > 0) {
             damageType = values[0];
         }
@@ -79,14 +79,14 @@ export class ElementalAdept {
         }
         tempFeatures.push(character.getFeatureCard(name, title, content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = name;
             feature.cardSource = `${title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
 
     }
 

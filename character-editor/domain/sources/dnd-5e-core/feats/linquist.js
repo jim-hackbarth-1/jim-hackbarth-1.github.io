@@ -19,14 +19,14 @@ export class Linguist {
         return { prerequisitesMet: true, text: null };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         const selections = [];
         selections.push(character.getSelection(
             character.selections, `${Linguist.name}-languages`, "Languages", 3, [{ name: "languages" }]));
         return selections;
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         let options = [];
         if (selectionName == `${Linguist.name}-languages`) {
             const languages = [...sources.find(s => s.name == "languages").options];
@@ -40,7 +40,7 @@ export class Linguist {
         return options;
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
         modifiers.push({
             name: `${Linguist.name}-ability-score-modifier`,
@@ -61,25 +61,25 @@ export class Linguist {
         }
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = Linguist.name;
                 character.addModifier(modifier);
             }
         }
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(Linguist.name, Linguist.title, Linguist.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = Linguist.name;
             feature.cardSource = `${Linguist.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
 
     }
 

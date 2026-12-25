@@ -12,14 +12,14 @@ export class LightlyArmored {
         return { prerequisitesMet: true, text: null };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         const selections = [];
         selections.push(character.getSelection(
             character.selections, `${LightlyArmored.name}-ability-score-increase`, "Ability", 1));
         return selections;
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         let options = [];
         if (selectionName == `${LightlyArmored.name}-ability-score-increase`) {
             const abilities = [
@@ -32,7 +32,7 @@ export class LightlyArmored {
         return options;
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
         let abilityScore = null;
         const values = character.selections.find(s => s.name == `${LightlyArmored.name}-ability-score-increase`)?.values ?? [];
@@ -56,25 +56,25 @@ export class LightlyArmored {
         });
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = LightlyArmored.name;
                 character.addModifier(modifier);
             }
         }
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(LightlyArmored.name, LightlyArmored.title, LightlyArmored.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = LightlyArmored.name;
             feature.cardSource = `${LightlyArmored.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
 
     }
 

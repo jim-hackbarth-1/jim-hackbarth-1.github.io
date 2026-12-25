@@ -26,6 +26,7 @@ export class Character {
         this.name = data?.name;
         this.sources = data?.sources;
         this.race = data?.race;
+        this.raceFeat = data?.raceFeat;
         this.subRace = data?.subRace;
         this.classes = data?.classes;
         this.abilityScores = data?.abilityScores;
@@ -66,6 +67,14 @@ export class Character {
     }
     set race(race) {
         this.#race = race;
+    }
+
+    #raceFeat;
+    get raceFeat() {
+        return this.#raceFeat;
+    }
+    set raceFeat(raceFeat) {
+        this.#raceFeat = raceFeat;
     }
 
     #subRace;
@@ -226,6 +235,7 @@ export class Character {
     - name
     - sourcePropertyName"
       : "race"
+      : "race-feat"
       : "subRace"
       : "class-{index}"
       : "subClass-{index}"
@@ -604,6 +614,7 @@ export class Character {
             sources: this.sources,
             name: this.name,
             race: this.race,
+            raceFeat: this.raceFeat,
             subRace: this.subRace,
             classes: this.classes,
             abilityScores: this.abilityScores,

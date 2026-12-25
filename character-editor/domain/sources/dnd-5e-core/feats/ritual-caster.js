@@ -17,7 +17,7 @@ export class RitualCaster {
         return { prerequisitesMet: false, text: "Intelligence or Wisdom >= 13 required" };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         const selections = [];
         const selection = character.getSelection(
             character.selections, `${RitualCaster.name}-spellcasting-class`, "Spellcasting class", 1);
@@ -31,7 +31,7 @@ export class RitualCaster {
         return selections;
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         let options = [];
         if (selectionName == `${RitualCaster.name}-spellcasting-class`) {
             const classes = [...RitualCaster.#spellCastingClasses];
@@ -48,7 +48,7 @@ export class RitualCaster {
         return options;
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
         const spellCastingClass = RitualCaster.#getSpellCastingClass(character);
         if (spellCastingClass) {
@@ -64,25 +64,25 @@ export class RitualCaster {
         }
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = RitualCaster.name;
                 character.addModifier(modifier);
             }
         }
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(RitualCaster.name, RitualCaster.title, RitualCaster.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = RitualCaster.name;
             feature.cardSource = `${RitualCaster.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
         const featSpells = character.selections.find(s => s.name == `${RitualCaster.name}-rituals`)?.values ?? [];
         for (const spell of featSpells) {
             if (spell.value) {

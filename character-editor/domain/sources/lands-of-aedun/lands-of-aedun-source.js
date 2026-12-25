@@ -109,6 +109,174 @@ export class LandsOfAedunSource {
         return LandsOfAedunSource.#languages;
     }
 
+    static #ethnicities = [
+        {
+            name: "duran",
+            title: "Duran",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The rolling hills and farmlands of Durany are the homelands of the Duran people.  They are of moderate height and build generally, with pale skin and brown or black hair. Eye color varies, but blue and brown are common.
+                </p>
+                <p>
+                    <b>Languages.</b> Common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Aaron, Bastian, Clemens, Dagobert, Eckart, Falk, Gerhold, Harald, Ingomar, Jakob, Karlmann, Manfred, Norbert, Ottmar, Poldi, Sepp, Till, Ulrich, Volker, Walter
+                </p>
+                <p>
+                    <b>Female names:</b>  Adele, Bianka, Carina, Daniela, Elise, Franka, Gerda, Heida, Inka, Janina, Kasimira, Larissa, Magdalena, Natascha, Renata, Sabine, Thea, Ursel, Valeska, Zenzi
+                </p>
+            `
+        },
+        {
+            name: "shane",
+            title: "Shane",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Shanes settled in the lands bordering the southern shores of Lake Heron.  They tend to be taller and more heavily built than other humans.  They often have blonde or red hair. Blue or brown eyes are common.
+                </p>
+                <p>
+                    <b>Languages.</b> Common.
+                </p>
+                <p>
+                    <b>Male names:</b> Aldus, Amis, Col, Daw, Elric, Firmin, Hamo, Hob, Ilbert, Jan, Law, Mack, Noll, Ode, Pate, Ranulf, Stace, Tenney, Wilkin, Wyot
+                </p>
+                <p>
+                    <b>Female names:</b>  Aldith, Aldreda, Amice, Amphelise, Diot, Dye, Eda, Etheldred, Ethelfleda, Hawise, Ibb, Jocosa, Kinborough, Malle, Matty, Meggy, Rohese, Rohesia, Royse, Wilmot
+                </p>
+            `
+        },
+        {
+            name: "tombe",
+            title: "Tombe",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Tombes live in the lands of the Guarded Forest. They tend to have a taller, more slender build than other humans and have a tawny skin tone with brown or black hair.  Blue, brown, green, and gray eye color are all common.
+                </p>
+                <p>
+                    <b>Languages.</b> Sylvan (wood elvish), common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Aled, Brynmor, Cadfael, Dai, Einion, Folant, Goronwy, Hywel, Iolyn, Leolin, Madoc, Nye, Owain, Pedr, Reece, Siorus, Taliesin, Vaughan, Wynn, Yorath
+                </p>
+                <p>
+                    <b>Female names:</b>  Aeronwen, Angharad, Branwen, Cadi, Cerys, Delyth, Efa, Eleri, Ffion, Gwyneth, Heledd, Llewela, Mari, Morwen, Nerys, Olwyn, Rhonwen, Siana, Tegwen, Winifred
+                </p>
+            `
+        },
+        {
+            name: "ravaine",
+            title: "Ravaine",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Like the Tombe, the Ravaine people live largely within the bounds of the Guarded Forest. They are often of medium height and build with brown or blonde hair color. Brown or blue eyes are common.
+                </p>
+                <p>
+                    <b>Languages.</b> Sylvan (wood elvish), common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Agustí, August, Bonaventura, Climent, Daniel, Enric, Ferran, Gerard, Hèctor, Ignasi, Joan Pau, Lluc, Mateu, Nicolau, Oriol, Pere, Raül, Salvador, Víctor, Ximo
+                </p>
+                <p>
+                    <b>Female names:</b>  Abril, Blanca, Clara, Dàlia, Esperança, Francesca, Gemma, Helena, Iris, Jana, Lluïsa, Mar, Noèlia, Ona, Remei, Sònia, Txell, Valèria, Xènia, Zoè
+                </p>
+            `
+        },
+        {
+            name: "kaylish ",
+            title: "Kaylish ",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    In the Ambersea, the Wolf, Crow, and Otter tribes are all ethnic Kaylish.  Kaylish are tall and slim with golden brown skin, dark hair, and eyes that are brown or hazel.
+                </p>
+                <p>
+                    <b>Languages.</b> Wullah (dawn elvish), common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Anaru, Ata, Hemi, Hohepa, Kaitoa, Kauri, Koa, Manaaki, Manu, Mikaere, Nīkau, Paora, Piripi, Rangi, Rāwiri, Tama, Te Ariki, Te Rangi, Tipene, Wiremu
+                </p>
+                <p>
+                    <b>Female names:</b>  Anahera, Aroha, Āwhina, Hine, Huhana, Kahurangi, Kiri, Kiwa, Mahina, Māia, Mere, Miriama, Ngaio, Ngaire, Nikora, Rangimārie, Ruiha, Tui, Waimarie, Whetū
+                </p>
+            `
+        },
+        {
+            name: "bindhu ",
+            title: "Bindhu ",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Coyote tribe, found most commonly in the eastern Ambersea, are ethnic Bindhu people.  The Bindhu are slim with dark hair and brown or hazel eyes like the Kaylish but are slighter in build and have darker brown skin tones.
+                </p>
+                <p>
+                    <b>Languages.</b> Wullah (dawn elvish), common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Altan, Anar, Ankhbayar, Baatar, Batu, Bilgüün, Chingis, Dölgöön, Enkh, Erdem, Ganbaatar, Ganbold, Gantulga, Jargal, Naranbaatar, Nergüi, Otgonbayar, Temüülen, Tögöldör, Tömörbaatar
+                </p>
+                <p>
+                    <b>Female names:</b>  Altansarnai, Bolormaa, Bolortuyaa, Davaa, Enkhtuya, Erdene, Erdenechimeg, Gerel, Khulan, Maral, Mönkhzayaa, Narangerel, Narantsetseg, Odonchimeg, Odtsetseg, Sarantuya, Sarnai, Tsetseg, Uyanga, Zaya
+                </p>
+            `
+        },
+        {
+            name: "arathane ",
+            title: "Arathane ",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Bear tribe of the Ambersea are ethnic Arathane.  Arathane have a golden-brown skin tone and dark hair color similar to the Kaylish but tend to be taller and more powerfully built. Brown, hazel, and even golden eye color is common.
+                </p>
+                <p>
+                    <b>Languages.</b> Wullah (dawn elvish), common.
+                </p>
+                <p>
+                    <b>Male names:</b>  Agron, Bashkim, Dren, Edmond, Festim, Gazmend, Hamit, Ismet, Jozef, Kostandin, Luan, Mehmet, Naser, Osman, Qemal, Roland, Skënder, Thoma, Vladimir, Zef
+                </p>
+                <p>
+                    <b>Female names:</b>  Agnesa, Bora, Dajana, Erjona, Flora, Gentiana, Hanife, Irena, Jehona, Klea, Lumturi, Manushaqe, Nadire, Pranvera, Ramize, Suada, Teuta, Valmira, Yllka, Zamira
+                </p>
+            `
+        },
+        {
+            name: "an-chan",
+            title: "An-chan",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The An-chan are found in the city of Haven, in the surrounding plantations, and in small fishing villages in the Sea of Reeds.  They are generally slight of build with olive or bronze skin tones, black hair, and brown eyes.
+                </p>
+                <p>
+                    <b>Languages.</b> Common and either Gaizhan (tiefling) or Daymu.
+                </p>
+                <p>
+                    <b>Male names:</b>  Anh, Bảo, Bình, Cam, Công, Đạt, Đớc, Hạnh, Hào, Khôi, Lâm, Liêm, Minh, Nam, Phong, Quân, Sơn, Thanh, Văn, Xuân
+                </p>
+                <p>
+                    <b>Female names:</b>  Chi, Duyên, Hạnh, Huyền, Khôi, Kim, Liên, Mai, Nguyệt, Nhi, Phương, Quyên, Thi, Thu, Tiên, Trinh, Tuyến, Tuyết, Vi, Yên
+                </p>
+            `
+        },
+        {
+            name: "formari",
+            title: "Formari",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Formari people are found mostly in the cities of Haven and Zhendohar.  They are often shorter and more broadly built than other humans with thick dark hair, dark eyes, and an olive skin tone.
+                </p>
+                <p>
+                    <b>Languages.</b> Common and either Gaizhan (tiefling) or Daymu.
+                </p>
+                <p>
+                    <b>Male names:</b>  Abdelaziz, Abdellah, Abdessalam, Brahim, Djamel, Driss, Hédi, Hicham, Ismaïl, Jaouad, Kaïs, Messaoud, Mourad, Naïm, Oualid, Rayane, Salaheddine, Toufik, Youcef, Zinedine
+                </p>
+                <p>
+                    <b>Female names:</b>  Assia, Beya, Chaïma, Dounia, Essil, Fatiha, Hanane, Houda, Imane, Kenza, Kheira, Laïla, Maïssa, Mariem, Naïma, Oum, Rachida, Soumaya, Yamina, Zohra
+                </p>
+            `
+        }
+    ];
+    static getEthnicities() {
+        return LandsOfAedunSource.#ethnicities;
+    }
+
     static #spells = [
 
     ];

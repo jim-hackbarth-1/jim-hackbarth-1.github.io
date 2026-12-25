@@ -196,6 +196,14 @@ export class Sources {
         return Sources.#allLanguages.filter(l => sources.includes(l.source.name));
     }
 
+    static #allEthnicities;
+    static getEthnicities(sources) {
+        if (!Sources.#allEthnicities) {
+            Sources.#allEthnicities = Sources.#loadSources("getEthnicities", "ethnicity");
+        }
+        return Sources.#allEthnicities.filter(l => sources.includes(l.source.name));
+    }
+
     static #skills = [
         { name:"acrobatics", title:"Acrobatics", ability:"dexterity" },
         { name: "animal-handling", title: "Animal Handling", ability: "wisdom" },
@@ -278,8 +286,19 @@ export class Sources {
     static updateCharacterRace(character, race) {
         if (character.race?.value != race?.value) {
             character.selections = character.selections.filter(s => s.sourcePropertyName != "race");
+            Sources.updateCharacterRaceFeat(character, null);
             character.race = race;
             Sources.updateCharacterSubRace(character, null);
+        }
+    }
+
+    static updateCharacterRaceFeat(character, feat) {
+        if (character.race?.value && character.raceFeat?.value != feat?.value) {
+            if (character.raceFeat && character.raceFeat.value != feat?.value) {
+                character.selections = character.selections.filter(
+                    s => s.sourcePropertyName != `race-${character.race.value}-feat`);
+            }
+            character.raceFeat = feat;
         }
     }
 
@@ -521,6 +540,10 @@ export class Sources {
         if (character.race?.value) {
             const race = Sources.getRaces(character.sources).find(r => r.name == character.race.value);
             Sources.#applyFeaturesAndSpells(race, features, spells, [character]);
+            if (character.raceFeat?.value) {
+                const raceFeat = Sources.getFeats(character.sources).find(f => f.name == character.raceFeat.value);
+                Sources.#applyFeaturesAndSpells(raceFeat, features, spells, [character, `race-${race.name}-feat`]);
+            }
         }
 
         // subRace
@@ -560,7 +583,7 @@ export class Sources {
             for (const levelBoon of characterClass.levelBoons) {
                 if (levelBoon.feat?.value) {
                     const feat = Sources.getFeats(character.sources).find(f => f.name == levelBoon.feat?.value);
-                    Sources.#applyFeaturesAndSpells(feat, features, spells, [character, i, levelBoon.level]);
+                    Sources.#applyFeaturesAndSpells(feat, features, spells, [character, `class-${i}-level-${levelBoon.level}-feat`]);
                 }
             }
         }
@@ -719,6 +742,12 @@ export class Sources {
             if (race?.applyModifiers) {
                 Sources.#invokeAction(race.applyModifiers, [character, targetFilters]);
             }
+            if (character.raceFeat?.value) {
+                const raceFeat = Sources.getFeats(character.sources).find(f => f.name == character.raceFeat.value);
+                if (raceFeat.applyModifiers) {
+                    Sources.#invokeAction(raceFeat.applyModifiers, [character, `race-${race.name}-feat`, targetFilters]);
+                }
+            }
             if (character.subRace?.value) {
                 const subRace = Sources
                     .getSubRaces(character.sources, character.race.value)
@@ -786,7 +815,7 @@ export class Sources {
                     if (levelBoon.feat?.value) {
                         const feat = Sources.getFeats(character.sources).find(f => f.name == levelBoon.feat.value);
                         if (feat.applyModifiers) {
-                            Sources.#invokeAction(feat.applyModifiers, [character, i, levelBoon.level, targetFilters]);
+                            Sources.#invokeAction(feat.applyModifiers, [character, `class-${i}-level-${levelBoon.level}-feat`, targetFilters]);
                         }
                     }
                 }

@@ -21,6 +21,10 @@ export class Elf {
         return "medium";
     }
 
+    static get hasFeat() {
+        return false;
+    }
+
     static getSelections(character) {
         return [];
     }

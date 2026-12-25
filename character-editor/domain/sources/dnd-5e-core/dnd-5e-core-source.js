@@ -1102,6 +1102,117 @@ export class DnD5ESource {
         return DnD5ESource.#languages;
     }
 
+    static #ethnicities = [
+        {
+            name: "calishite",
+            title: "Calishite",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Shorter and slighter in build than most other humans, Calishites have dusky brown skin, hair, and eyes. They’re found primarily in southwest Faerûn.
+                </p>
+                <p>
+                    <b>Calishite Names:</b> (Male) Aseir, Bardeid, Haseid, Khemed, Mehmen, Sudeiman, Zasheir; (female) Atala, Ceidil, Hama, Jasmal, Meilil, Seipora, Yasheira, Zasheida; (surnames) Basha, Dumein, Jassan, Khalid, Mostana, Pashar, Rein
+                </p>
+            `
+        },
+        {
+            name: "chondathan",
+            title: "Chondathan",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Chondathans are slender, tawny-skinned folk with brown hair that ranges from almost blond to almost black. Most are tall and have green or brown eyes, but these traits are hardly universal. Humans of Chondathan descent dominate the central lands of Faerûn, around the Inner Sea.
+                </p>
+                <p>
+                    <b>Chondathan Names:</b> (Male) Darvin, Dorn, Evendur, Gorstag, Grim, Helm, Malark, Morn, Randal, Stedd; (female) Arveene, Esvele, Jhessail, Kerri, Lureene, Miri, Rowan, Shandri, Tessele; (surnames) Amblecrown, Buckman, Dundragon, Evenwood, Greycastle, Tallstag
+                </p>
+            `
+        },
+        {
+            name: "damaran",
+            title: "Damaran",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Found primarily in the northwest of Faerûn, Damarans are of moderate height and build, with skin hues ranging from tawny to fair. Their hair is usually brown or black, and their eye color varies widely, though brown is most common.
+                </p>
+                <p>
+                    <b>Damaran Names:</b> (Male) Bor, Fodel, Glar, Grigor, Igan, Ivor, Kosef, Mival, Orel, Pavel, Sergor; (female) Alethra, Kara, Katernin, Mara, Natali, Olma, Tana, Zora; (surnames) Bersk, Chernin, Dotsk, Kulenov, Marsk, Nemetsk, Shemov, Starag
+                </p>
+            `
+        },
+        {
+            name: "illuskan",
+            title: "Illuskan",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Illuskans are tall, fair-skinned folk with blue or steely gray eyes. Most have raven-black hair, but those who inhabit the extreme northwest have blond, red, or light brown hair.
+                </p>
+                <p>
+                    <b>Illuskan Names:</b> (Male) Ander, Blath, Bran, Frath, Geth, Lander, Luth, Malcer, Stor, Taman, Urth; (female) Amafrey, Betha, Cefrey, Kethra, Mara, Olga, Silifrey, Westra; (surnames) Brightwood, Helder, Hornraven, Lackman, Stormwind, Windrivver
+                </p>
+            `
+        },
+        {
+            name: "mulan",
+            title: "Mulan",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Dominant in the eastern and southeastern shores of the Inner Sea, the Mulan are generally tall, slim, and amber-skinned, with eyes of hazel or brown. Their hair ranges from black to dark brown, but in the lands where the Mulan are most prominent, nobles and many other Mulan shave off all their hair.
+                </p>
+                <p>
+                    <b>Mulan Names:</b> (Male) Aoth, Bareris, Ehput-Ki, Kethoth, Mumed, Ramas, So-Kehur, Thazar-De, Urhur; (female) Arizima, Chathi, Nephis, Nulara, Murithi, Sefris, Thola, Umara, Zolis; (surnames) Ankhalab, Anskuld, Fezim, Hahpet, Nathandem, Sepret, Uuthrakt
+                </p>
+            `
+        },
+        {
+            name: "rashemi",
+            title: "Rashemi",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Most often found east of the Inner Sea and often intermingled with the Mulan, Rashemis tend to be short, stout, and muscular. They usually have dusky skin, dark eyes, and thick black hair.
+                </p>
+                <p>
+                    <b>Rashemi Names:</b> (Male) Borivik, Faurgar, Jandar, Kanithar, Madislak, Ralmevik, Shaumar, Vladislak; (female) Fyevarra, Hulmarra, Immith, Imzel, Navarra, Shevarra, Tammith, Yuldra; (surnames) Chergoba, Dyernina, Iltazyara, Murnyethara, Stayanoga, Ulmokina
+                </p>
+            `
+        },
+        {
+            name: "shou",
+            title: "Shou",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    The Shou are the most numerous and powerful ethnic group in Kara-Tur, far to the east of Faerûn. They are yellowish-bronze in hue, with black hair and dark eyes. Shou surnames are usually presented before the given name.
+                </p>
+                <p>
+                    <b>Shou Names:</b> (Male) An, Chen, Chi, Fai, Jiang, Jun, Lian, Long, Meng, On, Shan, Shui, Wen; (female) Bai, Chao, Jia, Lei, Mei, Qiao, Shui, Tai; (surnames) Chien, Huang, Kao, Kung, Lao, Ling, Mei, Pin, Shin, Sum, Tan, Wan
+                </p>
+            `
+        },
+        {
+            name: "tethyrian",
+            title: "Tethyrian",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Widespread along the entire Sword Coast at the western edge of Faerûn, Tethyrians are of medium build and height, with dusky skin that tends to grow fairer the farther north they dwell. Their hair and eye color varies widely, but brown hair and blue eyes are the most common. Tethyrians primarily use Chondathan names.
+                </p>
+            `
+        },
+        {
+            name: "turami",
+            title: "Turami",
+            html: `
+                <p style="font-family: Calibri, sans-serif;">
+                    Native to the southern shore of the Inner Sea, the Turami people are generally tall and muscular, with dark mahogany skin, curly black hair, and dark eyes.
+                </p>
+                <p>
+                    <b>Turami Names:</b> (Male) Anton, Diero, Marcon, Pieron, Rimardo, Romero, Salazar, Umbero; (female) Balama, Dona, Faila, Jalana, Luisa, Marta, Quara, Selise, Vonda; (surnames) Agosto, Astorio, Calabra, Domine, Falone, Marivaldi, Pisacar, Ramondo
+                </p>
+            `
+        }
+    ];
+    static getEthnicities() {
+        return DnD5ESource.#ethnicities;
+    }
+
     static #spells = [
         // cantrips
         AcidSplash, BladeWard, ChillTouch, DancingLights, Druidcraft,

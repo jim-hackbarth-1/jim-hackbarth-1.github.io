@@ -197,6 +197,9 @@ export class SelectionModel {
                 if (source.name == "languages") {
                     source.options = this.#getLanguages(character);
                 }
+                if (source.name == "ethnicities") {
+                    source.options = this.#getEthnicities(character);
+                }
                 if (source.name == "skills") {
                     source.options = this.#getSkills();
                 }
@@ -221,6 +224,14 @@ export class SelectionModel {
 
     #getLanguages(character) {
         let options = [...Sources.getLanguages(character.sources)];
+        for (const option of options) {
+            option.noteText = option.source.title;
+        }
+        return options;
+    }
+
+    #getEthnicities(character) {
+        let options = [...Sources.getEthnicities(character.sources)];
         for (const option of options) {
             option.noteText = option.source.title;
         }

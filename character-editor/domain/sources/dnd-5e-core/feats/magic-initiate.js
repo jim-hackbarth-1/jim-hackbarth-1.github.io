@@ -12,7 +12,7 @@ export class MagicInitiate {
         return { prerequisitesMet: true, text: null };
     }
 
-    static getSelections(character, classIndex, level) {
+    static getSelections(character, sourcePropertyName) {
         const selections = [];
         const selection = character.getSelection(
             character.selections, `${MagicInitiate.name}-spellcasting-class`, "Spellcasting class", 1);
@@ -28,7 +28,7 @@ export class MagicInitiate {
         return selections;
     }
 
-    static getSelectionOptions(character, classIndex, level, selectionName, sources) {
+    static getSelectionOptions(character, sourcePropertyName, selectionName, sources) {
         let options = [];
         if (selectionName == `${MagicInitiate.name}-spellcasting-class`) {
             const classes = [...MagicInitiate.#spellCastingClasses];
@@ -52,7 +52,7 @@ export class MagicInitiate {
         return options;
     }
 
-    static applyModifiers(character, classIndex, level, targetFilters) {
+    static applyModifiers(character, sourcePropertyName, targetFilters) {
         const modifiers = [];
         const spellCastingClass = MagicInitiate.#getSpellCastingClass(character);
         if (spellCastingClass) {
@@ -69,25 +69,25 @@ export class MagicInitiate {
         }
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {
-                modifier.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+                modifier.sourcePropertyName = sourcePropertyName;
                 modifier.sourcePropertyValue = MagicInitiate.name;
                 character.addModifier(modifier);
             }
         }
     }
 
-    static applyFeatures(features, character, classIndex, level) {
+    static applyFeatures(features, character, sourcePropertyName) {
         const tempFeatures = [];
         tempFeatures.push(character.getFeatureCard(MagicInitiate.name, MagicInitiate.title, MagicInitiate.#content));
         for (const feature of tempFeatures) {
-            feature.sourcePropertyName = `class-${classIndex}-level-${level}-feat`;
+            feature.sourcePropertyName = sourcePropertyName;
             feature.sourcePropertyValue = MagicInitiate.name;
             feature.cardSource = `${MagicInitiate.title} (Feat)`;
             features.push(feature);
         }
     }
 
-    static applySpells(spells, character, classIndex, level) {
+    static applySpells(spells, character, sourcePropertyName) {
         const featCantrips = character.selections.find(s => s.name == `${MagicInitiate.name}-cantrips`)?.values ?? [];
         for (const cantrip of featCantrips) {
             if (cantrip.value) {

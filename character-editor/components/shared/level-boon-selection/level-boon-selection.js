@@ -173,6 +173,9 @@ class LevelBoonSelectionModel {
             }
         }
         const selectedFeats = [];
+        if (character.raceFeat) {
+            selectedFeats.push(character.raceFeat.value);
+        }
         for (const cls of character.classes) {
             for (const levelBoon of cls.levelBoons) {
                 if (levelBoon.feat?.value) {
@@ -255,7 +258,7 @@ class LevelBoonSelectionModel {
             const feat = Sources.getFeats(character.sources).find(f => f.name == this.#levelBoon.feat.value);
             if (feat?.getSelectionOptions) {
                 options = feat.getSelectionOptions(
-                    character, this.#selectionModel.classIndex, this.#selectionModel.level, selectionModelName, sources);
+                    character, `class-${this.#selectionModel.classIndex}-level-${this.#selectionModel.level}-feat`, selectionModelName, sources);
             }
         }
         return options;
@@ -323,7 +326,7 @@ class LevelBoonSelectionModel {
             if (this.#levelBoon.feat?.value) {
                 const feat = Sources.getFeats(character.sources).find(f => f.name == this.#levelBoon.feat.value);
                 if (feat.getSelections) {
-                    featSelections = feat.getSelections(character, this.#selectionModel.classIndex, this.#selectionModel.level);
+                    featSelections = feat.getSelections(character, `class-${this.#selectionModel.classIndex}-level-${this.#selectionModel.level}-feat`);
                     for (const featSelection of featSelections) {
                         featSelection.getOptions = this.getFeatSelectionOptions;
                         featSelection.getOptionDetail = this.getFeatOptionHtml;

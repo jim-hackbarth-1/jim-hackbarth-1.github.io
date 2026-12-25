@@ -191,6 +191,14 @@ class PrintViewModel {
         if (character.race?.value || character.subRace?.value) {
             race = character.subRace?.text ?? character.race.text ?? "";
         }
+        let ethnicity = null;
+        const ethnicities = character.selections.find(s => s.name == "human-ethnicity")?.values ?? [];
+        for (const selection of ethnicities) {
+            if (selection.value) {
+                race += ` (${selection.text})`;
+                break;
+            }
+        }
         this.#kitElement.querySelector("#race").innerText = race;
     }
 

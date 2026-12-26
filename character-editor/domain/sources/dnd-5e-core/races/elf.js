@@ -38,7 +38,7 @@ export class Elf {
         const modifiers = [];
         modifiers.push({
             name: `${Elf.name}-ability-score-modifier-dexterity`,
-            title: "Ability score",
+            title: `${Elf.title} ability score modifier`,
             value: 2,
             target: "ability-score:dexterity"
         });

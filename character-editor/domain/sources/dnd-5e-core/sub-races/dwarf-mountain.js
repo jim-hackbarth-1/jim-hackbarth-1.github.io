@@ -30,7 +30,7 @@ export class DwarfMountain {
 
         modifiers.push({
             name: "mountain-dwarf-ability-score-modifier-strength",
-            title: "Ability score",
+            title: `${DwarfMountain.title} ability score modifier`,
             value: 2,
             target: "ability-score:strength"
         });

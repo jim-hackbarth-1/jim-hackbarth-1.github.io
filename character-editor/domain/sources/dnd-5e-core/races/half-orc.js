@@ -37,13 +37,13 @@ export class HalfOrc {
         const modifiers = [];
         modifiers.push({
             name: `${HalfOrc.name}-ability-score-modifier-strength`,
-            title: "Ability score",
+            title: `${HalfOrc.title} ability score modifier`,
             value: 2,
             target: "ability-score:strength"
         });
         modifiers.push({
             name: `${HalfOrc.name}-ability-score-modifier-constitution`,
-            title: "Ability score",
+            title: `${HalfOrc.title} ability score modifier`,
             value: 1,
             target: "ability-score:constitution"
         });

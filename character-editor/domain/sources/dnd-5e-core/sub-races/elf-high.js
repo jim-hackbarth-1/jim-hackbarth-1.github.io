@@ -52,7 +52,7 @@ export class ElfHigh {
         const modifiers = [];
         modifiers.push({
             name: `${ElfHigh.name}-ability-score-modifier-intelligence`,
-            title: "Ability score",
+            title: `${ElfHigh.title} ability score modifier`,
             value: 1,
             target: "ability-score:intelligence"
         });

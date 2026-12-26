@@ -67,7 +67,7 @@ export class HalfElfWayfarer {
         const modifiers = [];
         modifiers.push({
             name: `${HalfElfWayfarer.name}-ability-score-modifier-wisdom`,
-            title: "Ability score",
+            title: `${HalfElfWayfarer.title} ability score modifier`,
             value: 2,
             target: `ability-score:wisdom`
         });
@@ -77,7 +77,7 @@ export class HalfElfWayfarer {
             if (ability.value) {
                 modifiers.push({
                     name: `${HalfElfWayfarer.name}-ability-score-modifier-${ability.value}`,
-                    title: "Ability score",
+                    title: `${HalfElfWayfarer.title} ability score modifier`,
                     value: 1,
                     target: `ability-score:${ability.value}`
                 });

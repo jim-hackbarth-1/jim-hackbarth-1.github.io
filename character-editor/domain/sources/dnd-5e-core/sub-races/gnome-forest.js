@@ -29,7 +29,7 @@ export class GnomeForest {
         const modifiers = [];
         modifiers.push({
             name: `${GnomeForest.name}-ability-score-modifier-dexterity`,
-            title: "Ability score",
+            title: `${GnomeForest.title} ability score modifier`,
             value: 1,
             target: "ability-score:dexterity"
         });

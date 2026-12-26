@@ -31,13 +31,13 @@ export class DragonbornSeaDrakken {
         const modifiers = [
             {
                 name: "dragonborn-sea-drakken-ability-score-modifier-strength",
-                title: "Ability score",
+                title: `${DragonbornSeaDrakken.title} ability score modifier`,
                 value: 1,
                 target: "ability-score:strength"
             },
             {
                 name: "dragonborn-sea-drakken-ability-score-modifier-constitution",
-                title: "Ability score",
+                title: `${DragonbornSeaDrakken.title} ability score modifier`,
                 value: 2,
                 target: "ability-score:constitution"
             }

@@ -49,7 +49,7 @@ export class ModeratelyArmored {
                     name: `${ModeratelyArmored.name}-ability-score-modifier`,
                     target: `ability-score:${abilityScore.value}`,
                     value: 1,
-                    title: ModeratelyArmored.title,
+                    title: `${ModeratelyArmored.title} ability score modifier`,
                 });
         }
         modifiers.push({

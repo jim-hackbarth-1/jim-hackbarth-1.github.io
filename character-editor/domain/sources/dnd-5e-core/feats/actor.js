@@ -27,7 +27,7 @@ export class Actor {
             name: `${Actor.name}-ability-score-modifier-charisma`,
             target: "ability-score:charisma",
             value: 1,
-            title: Actor.title,
+            title: `${Actor.title} ability score modifier`,
         });
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {

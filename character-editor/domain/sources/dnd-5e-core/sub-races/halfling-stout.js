@@ -29,7 +29,7 @@ export class HalflingStout {
         const modifiers = [];
         modifiers.push({
             name: `${HalflingStout.name}-ability-score-modifier-constitution`,
-            title: "Ability score",
+            title: `${HalflingStout.title} ability score modifier`,
             value: 1,
             target: "ability-score:constitution"
         });

@@ -44,7 +44,7 @@ export class Observant {
                     name: `${Observant.name}-ability-score-modifier`,
                     target: `ability-score:${abilityScore.value}`,
                     value: 1,
-                    title: Observant.title,
+                    title: `${Observant.title} ability score modifier`,
                 });
         }
         if (abilityScore?.value == "intelligence") {

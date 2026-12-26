@@ -46,7 +46,7 @@ export class Athlete {
                     name: "athlete-ability-score-modifier",
                     target: `ability-score:${abilityScore.value}`,
                     value: 1,
-                    title: Athlete.title,
+                    title: `${Athlete.title} ability score modifier`,
                 });
         }
         for (const modifier of modifiers) {

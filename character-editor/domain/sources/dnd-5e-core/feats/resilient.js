@@ -47,7 +47,7 @@ export class Resilient {
                 name: `${Resilient.name}-ability-score-modifier`,
                 target: `ability-score:${abilityScore.value}`,
                 value: 1,
-                title: Resilient.title,
+                title: `${Resilient.title} ability score modifier`,
             });
             modifiers.push({
                 name: `${Resilient.name}-saving-throw-proficiency-${abilityScore.value}`,

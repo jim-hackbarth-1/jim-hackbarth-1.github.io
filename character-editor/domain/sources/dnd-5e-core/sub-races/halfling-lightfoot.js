@@ -29,7 +29,7 @@ export class HalflingLightfoot {
         const modifiers = [];
         modifiers.push({
             name: `${HalflingLightfoot.name}-ability-score-modifier-charisma`,
-            title: "Ability score",
+            title: `${HalflingLightfoot.title} ability score modifier`,
             value: 1,
             target: "ability-score:charisma"
         });

@@ -29,7 +29,7 @@ export class GnomeRock {
         const modifiers = [];
         modifiers.push({
             name: `${GnomeRock.name}-ability-score-modifier-constitution`,
-            title: "Ability score",
+            title: `${GnomeRock.title} ability score modifier`,
             value: 1,
             target: "ability-score:constitution"
         });

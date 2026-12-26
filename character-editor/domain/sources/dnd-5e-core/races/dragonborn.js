@@ -47,13 +47,13 @@ export class Dragonborn {
         const modifiers = [
             {
                 name: "dragonborn-ability-score-modifier-strength",
-                title: "Ability score",
+                title: `${Dragonborn.title} ability score modifier`,
                 value: 2,
                 target: "ability-score:strength"
             },
             {
                 name: "dragonborn-ability-score-modifier-charisma",
-                title: "Ability score",
+                title: `${Dragonborn.title} ability score modifier`,
                 value: 1,
                 target: "ability-score:charisma"
             },

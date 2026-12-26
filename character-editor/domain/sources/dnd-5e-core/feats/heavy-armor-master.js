@@ -32,7 +32,7 @@ export class HeavyArmorMaster {
                 name: `${HeavyArmorMaster.name}-ability-score-modifier`,
                 target: "ability-score:strength",
                 value: 1,
-                title: HeavyArmorMaster.title,
+                title: `${HeavyArmorMaster.title} ability score modifier`,
             });
         }
         for (const modifier of modifiers) {

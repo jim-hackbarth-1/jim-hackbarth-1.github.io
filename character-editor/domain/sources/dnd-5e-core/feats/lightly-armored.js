@@ -45,7 +45,7 @@ export class LightlyArmored {
                     name: `${LightlyArmored.name}-ability-score-modifier`,
                     target: `ability-score:${abilityScore.value}`,
                     value: 1,
-                    title: LightlyArmored.title,
+                    title: `${LightlyArmored.title} ability score modifier`,
                 });
         }
         modifiers.push({

@@ -44,7 +44,7 @@ export class HalflingBriar {
         const modifiers = [];
         modifiers.push({
             name: `${HalflingBriar.name}-ability-score-modifier-intelligence`,
-            title: "Ability score",
+            title: `${HalflingBriar.title} ability score modifier`,
             value: 1,
             target: "ability-score:intelligence"
         });

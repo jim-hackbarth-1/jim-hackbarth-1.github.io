@@ -27,7 +27,7 @@ export class Durable {
             name: `${Durable.name}-constitution-modifier`,
             target: `ability-score:constitution`,
             value: 1,
-            title: Durable.title,
+            title: `${Durable.title} ability score modifier`,
         });
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {

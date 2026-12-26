@@ -32,7 +32,7 @@ export class HeavilyArmored {
                 name: `${HeavilyArmored.name}-ability-score-modifier`,
                 target: "ability-score:strength",
                 value: 1,
-                title: HeavilyArmored.title,
+                title: `${HeavilyArmored.title} ability score modifier`,
             });
         }
         modifiers.push({

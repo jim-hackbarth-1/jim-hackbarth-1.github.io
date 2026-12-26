@@ -46,7 +46,7 @@ export class Linguist {
             name: `${Linguist.name}-ability-score-modifier`,
             target: "ability-score:intelligence",
             value: 1,
-            title: Linguist.title,
+            title: `${Linguist.title} ability score modifier`,
         });
         const languages = character.selections.find(s => s.name == `${Linguist.name}-languages`)?.values ?? [];
         for (const language of languages) {

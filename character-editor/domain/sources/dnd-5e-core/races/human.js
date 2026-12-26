@@ -91,7 +91,7 @@ export class Human {
             if (ability.value) {
                 modifiers.push({
                     name: `${Human.name}-ability-score-modifier-${ability.value}`,
-                    title: "Ability score",
+                    title: `${Human.title} ability score modifier`,
                     value: 1,
                     target: `ability-score:${ability.value}`
                 });

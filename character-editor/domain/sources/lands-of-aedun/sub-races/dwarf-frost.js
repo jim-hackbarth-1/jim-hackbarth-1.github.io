@@ -29,7 +29,7 @@ export class DwarfFrost {
         const modifiers = [];
         modifiers.push({
             name: "frost-dwarf-ability-score-modifier-strength",
-            title: "Ability score",
+            title: `${DwarfFrost.title} ability score modifier`,
             value: 1,
             target: "ability-score:strength"
         });

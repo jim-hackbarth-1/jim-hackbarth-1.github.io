@@ -30,7 +30,7 @@ export class DwarfHill {
 
         modifiers.push({
             name: "hill-dwarf-ability-score-modifier-wisdom",
-            title: "Ability score",
+            title: `${DwarfHill.title} ability score modifier`,
             value: 1,
             target: "ability-score:wisdom"
         });

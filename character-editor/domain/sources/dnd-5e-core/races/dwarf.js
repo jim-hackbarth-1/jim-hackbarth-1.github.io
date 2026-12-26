@@ -49,7 +49,7 @@ export class Dwarf {
         // constitution
         modifiers.push({
             name: "dwarven-ability-score-modifier-constitution",
-            title: "Ability score",
+            title: `${Dwarf.title} ability score modifier`,
             value: 2,
             target: "ability-score:constitution"
         });

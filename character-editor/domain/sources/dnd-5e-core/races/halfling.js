@@ -37,7 +37,7 @@ export class Halfling {
         const modifiers = [];
         modifiers.push({
             name: `${Halfling.name}-ability-score-modifier-dexterity`,
-            title: "Ability score",
+            title: `${Halfling.title} ability score modifier`,
             value: 2,
             target: "ability-score:dexterity"
         });

@@ -30,7 +30,7 @@ export class ElfWood {
         const modifiers = [];
         modifiers.push({
             name: `${ElfWood.name}-ability-score-modifier-wisdom`,
-            title: "Ability score",
+            title: `${ElfWood.title} ability score modifier`,
             value: 1,
             target: "ability-score:wisdom"
         });

@@ -30,7 +30,7 @@ export class HalfOrcTideOrc {
         character.removeModifier("half-orc-ability-score-modifier-constitution");
         modifiers.push({
             name: `${HalfOrcTideOrc.name}-ability-score-modifier-dexterity`,
-            title: "Ability score",
+            title: `${HalfOrcTideOrc.title} ability score modifier`,
             value: 1,
             target: "ability-score:dexterity"
         });

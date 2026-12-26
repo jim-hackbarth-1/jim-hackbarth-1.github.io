@@ -37,7 +37,7 @@ export class Gnome {
         const modifiers = [];
         modifiers.push({
             name: `${Gnome.name}-ability-score-modifier-intelligence`,
-            title: "Ability score",
+            title: `${Gnome.title} ability score modifier`,
             value: 2,
             target: "ability-score:intelligence"
         });

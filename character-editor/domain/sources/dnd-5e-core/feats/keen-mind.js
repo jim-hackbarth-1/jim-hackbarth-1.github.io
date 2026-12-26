@@ -27,7 +27,7 @@ export class KeenMind {
             name: `${KeenMind.name}-ability-score-modifier`,
             target: "ability-score:intelligence",
             value: 1,
-            title: KeenMind.title,
+            title: `${KeenMind.title} ability score modifier`,
         });
         for (const modifier of modifiers) {
             if (targetFilters.includeTarget(modifier.target)) {

@@ -30,7 +30,7 @@ export class ElfDark {
         const modifiers = [];
         modifiers.push({
             name: `${ElfDark.name}-ability-score-modifier-charisma`,
-            title: "Ability score",
+            title: `${ElfDark.title} ability score modifier`,
             value: 1,
             target: "ability-score:charisma"
         });

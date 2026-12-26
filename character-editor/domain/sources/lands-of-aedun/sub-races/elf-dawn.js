@@ -30,7 +30,7 @@ export class ElfDawn {
         const modifiers = [];
         modifiers.push({
             name: `${ElfDawn.name}-ability-score-modifier-strength`,
-            title: "Ability score",
+            title: `${ElfDawn.title} ability score modifier`,
             value: 1,
             target: "ability-score:strength"
         });

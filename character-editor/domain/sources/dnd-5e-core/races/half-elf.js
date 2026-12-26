@@ -79,7 +79,7 @@ export class HalfElf {
         const modifiers = [];
         modifiers.push({
             name: `${HalfElf.name}-ability-score-modifier-charisma`,
-            title: "Ability score",
+            title: `${HalfElf.title} ability score modifier`,
             value: 2,
             target: "ability-score:charisma"
         });
@@ -89,7 +89,7 @@ export class HalfElf {
             if (ability.value) {
                 modifiers.push({
                     name: `${HalfElf.name}-ability-score-modifier-${ability.value}`,
-                    title: "Ability score",
+                    title: `${HalfElf.title} ability score modifier`,
                     value: 1,
                     target: `ability-score:${ability.value}`
                 });

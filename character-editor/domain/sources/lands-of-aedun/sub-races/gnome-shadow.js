@@ -29,7 +29,7 @@ export class GnomeShadow {
         const modifiers = [];
         modifiers.push({
             name: `${GnomeShadow.name}-ability-score-modifier-wisdom`,
-            title: "Ability score",
+            title: `${GnomeShadow.title} ability score modifier`,
             value: 1,
             target: "ability-score:wisdom"
         });

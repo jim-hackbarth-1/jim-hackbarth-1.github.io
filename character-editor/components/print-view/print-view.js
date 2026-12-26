@@ -224,20 +224,28 @@ class PrintViewModel {
 
     #updateArmorClass(character) {
         let armorClass = 10;
+        const dexModifier = this.#getDexterityArmorClassModifier(character).value;
+        let acModifiers = character.modifiers.filter(m => m.target == "armor-class").map(m => m.value).reduce((a, b) => Number(a) + Number(b), 0);
+        const ac = Number(armorClass) + Number(dexModifier) + Number(acModifiers);
+        this.#kitElement.querySelector("#armor-class").innerHTML = ac;
+    }
+
+    #getDexterityArmorClassModifier(character) {
         let dexModifier = character.getAbilityScoreModifier("dexterity");
+        let label = "Dexterity modifier";
         const hasMediumArmor = character.equipment
             .some(e => e.isEquipped && e.properties && e.properties.some(p => p.name == "armor-type" && p.value == "medium-armor"));
         const hasHeavyArmor = character.equipment
             .some(e => e.isEquipped && e.properties && e.properties.some(p => p.name == "armor-type" && p.value == "heavy-armor"));
         if (hasMediumArmor && dexModifier > 2) {
             dexModifier = 2;
+            label += " (medium armor)";
         }
         if (hasHeavyArmor) {
             dexModifier = 0;
+            label += " (heavy armor)";
         }
-        let acModifiers = character.modifiers.filter(m => m.target == "armor-class").map(m => m.value).reduce((a, b) => Number(a) + Number(b), 0);
-        const ac = Number(armorClass) + Number(dexModifier) + Number(acModifiers);
-        this.#kitElement.querySelector("#armor-class").innerHTML = ac;
+        return { title: label, value: dexModifier };
     }
 
     #updateHitDice(character) {
@@ -678,6 +686,29 @@ class PrintViewModel {
         if (itemsWithCounts.length > 0) {
             equipmentListHtml = `<ul><li>${itemsWithCounts.map(i => i.name).join("</li><li>")}</li></ul>`;
         }
+
+        let acModifiers = character.modifiers.filter(m => m.target == "armor-class");
+        acModifiers.push(this.#getDexterityArmorClassModifier(character));
+        acModifiers = Utilities.sort(acModifiers, "title");
+        const acModifierLabels = [];
+        for (const modifier of acModifiers) {
+            let label = "";
+            const value = Number(modifier.value);
+            if (value >= 0) {
+                label = `<li>${modifier.title}: +${value}</li>`;
+            }
+            if (value < 0) {
+                label = `<li>${modifier.title}: -${Math.abs(value)}</li>`;
+            }
+            if (label) {
+                acModifierLabels.push(label);
+            }
+        }
+        if (acModifierLabels.length == 0) {
+            acModifierLabels.push("<li>[None]</li>");
+        }
+        const acModifierList = acModifierLabels.join("");
+
         return `
             <div class="card feature-card">
                 <div class="corner top-left">
@@ -685,9 +716,17 @@ class PrintViewModel {
                         <path d=" M 0,0 l 100,0 a 100 100 0 0 0 -100 100 z"></path>
                     </svg>
                 </div>
-                <div class="field-label">Equipment</div>
-                <div>
-                    ${equipmentListHtml}
+                <div style="display:flex;justify-content:space-between;">  
+                    <div>
+                        <div class="field-label">Equipment</div>
+                        ${equipmentListHtml}
+                    </div>
+                    <div style="color:saddlebrown;margin-left:10px;font-size:smaller;">
+                        <div class="field-label">Armor class modifiers</div>
+                        <ul>
+                            ${acModifierList}
+                        </ul>
+                    </div>
                 </div>
                 <div class="corner bottom-right">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100">

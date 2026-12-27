@@ -13,6 +13,8 @@ export class MassSuggestion {
     static get range() { return "60 feet"; }
     static get components() { return "V, M (a snake’s tongue and either a bit of honeycomb or a drop of sweet oil)"; }
     static get duration() { return "24 hours"; }
+    static get html() { return DnD5ESource.getSpellHtml(MassSuggestion, MassSuggestion.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

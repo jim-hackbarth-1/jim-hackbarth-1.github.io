@@ -13,6 +13,8 @@ export class OttosIrresistibleDance {
     static get range() { return "30 feet"; }
     static get components() { return "V"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(OttosIrresistibleDance, OttosIrresistibleDance.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

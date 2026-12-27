@@ -13,6 +13,8 @@ export class Eyebite {
     static get range() { return "Self"; }
     static get components() { return "V, S"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(Eyebite, Eyebite.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

@@ -17,7 +17,22 @@ export class Wish {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Wish, Wish.#content));
+        const content = `
+            <p>
+                Wish is the mightiest spell a mortal creature can cast. By simply speaking aloud, you can alter the very foundations of reality in accord with your desires.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(Wish, content));
+
+        const supplement = character.getSpellCard(Wish.name, Wish.#content);
+        supplement.name = `spell-supplement-${Wish.name}`;
+        supplement.title = Wish.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Wish.name

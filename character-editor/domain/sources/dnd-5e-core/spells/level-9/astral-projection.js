@@ -17,7 +17,22 @@ export class AstralProjection {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(AstralProjection, AstralProjection.#content));
+        const content = `
+            <p>
+                You and up to eight willing creatures within range project your astral bodies into the Astral Plane.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(AstralProjection, content));
+
+        const supplement = character.getSpellCard(AstralProjection.name, AstralProjection.#content);
+        supplement.name = `spell-supplement-${AstralProjection.name}`;
+        supplement.title = AstralProjection.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = AstralProjection.name

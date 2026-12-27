@@ -13,6 +13,8 @@ export class DivineWord {
     static get range() { return "30 feet"; }
     static get components() { return "V"; }
     static get duration() { return "Instantaneous"; }
+    static get html() { return DnD5ESource.getSpellHtml(DivineWord, DivineWord.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "charisma" });

@@ -13,6 +13,8 @@ export class ReverseGravity {
     static get range() { return "100 feet"; }
     static get components() { return "V, S, M (a lodestone and iron filings)"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(ReverseGravity, ReverseGravity.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "dexterity" });

@@ -13,6 +13,8 @@ export class Forcecage {
     static get range() { return "100 feet"; }
     static get components() { return "V, S, M (ruby dust worth 1,500 gp)"; }
     static get duration() { return "1 hour"; }
+    static get html() { return DnD5ESource.getSpellHtml(Forcecage, Forcecage.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "charisma" });

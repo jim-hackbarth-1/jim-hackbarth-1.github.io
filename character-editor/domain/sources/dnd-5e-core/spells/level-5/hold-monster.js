@@ -13,6 +13,8 @@ export class HoldMonster {
     static get range() { return "90 feet"; }
     static get components() { return "V, S, M (a small, straight piece of iron)"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(HoldMonster, HoldMonster.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

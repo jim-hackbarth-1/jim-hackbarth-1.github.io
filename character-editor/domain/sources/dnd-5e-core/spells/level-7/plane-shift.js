@@ -13,6 +13,8 @@ export class PlaneShift {
     static get range() { return "Touch"; }
     static get components() { return "V, S, M (a forked, metal rod worth at least 250 gp, attuned to a particular plane of existence)"; }
     static get duration() { return "Instantaneous"; }
+    static get html() { return DnD5ESource.getSpellHtml(PlaneShift, PlaneShift.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "charisma" });

@@ -13,6 +13,8 @@ export class DominatePerson {
     static get range() { return "60 feet"; }
     static get components() { return "V, S"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(DominatePerson, DominatePerson.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

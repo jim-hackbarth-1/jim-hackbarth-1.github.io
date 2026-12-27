@@ -13,6 +13,8 @@ export class ProgrammedIllusion {
     static get range() { return "120 feet"; }
     static get components() { return "V, S, M (a bit of fleece and jade dust worth at least 25 gp)"; }
     static get duration() { return "Until dispelled"; }
+    static get html() { return DnD5ESource.getSpellHtml(ProgrammedIllusion, ProgrammedIllusion.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         tempFeatures.push(character.getSpellCard(ProgrammedIllusion, ProgrammedIllusion.#content));

@@ -13,6 +13,8 @@ export class ModifyMemory {
     static get range() { return "30 feet"; }
     static get components() { return "V, S"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(ModifyMemory, ModifyMemory.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });

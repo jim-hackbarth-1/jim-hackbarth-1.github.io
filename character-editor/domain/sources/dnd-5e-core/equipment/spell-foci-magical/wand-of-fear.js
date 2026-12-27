@@ -43,9 +43,21 @@ export class WandOfFear {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            const wandOfFear = character.getFeatureCard(WandOfFear.name, WandOfFear.title, WandOfFear.#content);
+            const content = `
+                <p>
+                    This wand has 7 charges and regains 1d6 + 1 expended charges daily at dawn.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            const wandOfFear = character.getFeatureCard(WandOfFear.name, WandOfFear.title, content);
             wandOfFear.useInfo = { reset: "next-dawn", uses: 7 };
             tempFeatures.push(wandOfFear);
+
+            const supplement = character.getFeatureCard(WandOfFear.name, WandOfFear.title, WandOfFear.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

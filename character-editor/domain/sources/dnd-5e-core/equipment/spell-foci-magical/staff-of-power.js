@@ -122,12 +122,24 @@ export class StaffOfPower {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            const staffOfPower = character.getFeatureCard(StaffOfPower.name, StaffOfPower.title, StaffOfPower.#content);
+            const content = `
+                <p>
+                    This staff can be wielded as a magic quarterstaff that grants a +2 bonus to attack and damage rolls made with it. While holding it, you gain a +2 bonus to Armor Class, saving throws, and spell attack rolls.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            const staffOfPower = character.getFeatureCard(StaffOfPower.name, StaffOfPower.title, content);
             staffOfPower.useInfo = { reset: "next-dawn", uses: 20 };
             tempFeatures.push(staffOfPower);
 
             const item = character.equipment[inventoryIndex];
             tempFeatures.push(character.getWeaponAttackCard(inventoryIndex, item));
+
+            const supplement = character.getFeatureCard(StaffOfPower.name, StaffOfPower.title, StaffOfPower.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

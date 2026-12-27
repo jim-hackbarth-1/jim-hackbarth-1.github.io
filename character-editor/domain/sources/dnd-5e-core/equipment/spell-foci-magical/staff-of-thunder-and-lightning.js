@@ -92,11 +92,13 @@ export class StaffOfThunderAndLightning {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            tempFeatures.push(character.getFeatureCard(
-                StaffOfThunderAndLightning.name, StaffOfThunderAndLightning.title, StaffOfThunderAndLightning.#content));
-
             const item = character.equipment[inventoryIndex];
             tempFeatures.push(character.getWeaponAttackCard(inventoryIndex, item));
+
+            const supplement = character.getFeatureCard(
+                StaffOfThunderAndLightning.name, StaffOfThunderAndLightning.title, StaffOfThunderAndLightning.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

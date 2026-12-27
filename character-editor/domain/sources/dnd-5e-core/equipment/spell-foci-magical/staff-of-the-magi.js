@@ -116,12 +116,24 @@ export class StaffOfTheMagi {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            const staffOfTheMagi = character.getFeatureCard(StaffOfTheMagi.name, StaffOfTheMagi.title, StaffOfTheMagi.#content);
+            const content = `
+                <p>
+                    This staff can be wielded as a magic quarterstaff that grants a +2 bonus to attack and damage rolls made with it. While holding it, you gain a +2 bonus to spell attack rolls.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            const staffOfTheMagi = character.getFeatureCard(StaffOfTheMagi.name, StaffOfTheMagi.title, content);
             staffOfTheMagi.useInfo = { reset: "next-dawn", uses: 50 };
             tempFeatures.push(staffOfTheMagi);
 
             const item = character.equipment[inventoryIndex];
             tempFeatures.push(character.getWeaponAttackCard(inventoryIndex, item));
+
+            const supplement = character.getFeatureCard(StaffOfTheMagi.name, StaffOfTheMagi.title, StaffOfTheMagi.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

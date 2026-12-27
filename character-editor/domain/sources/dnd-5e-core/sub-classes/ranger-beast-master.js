@@ -37,6 +37,15 @@ export class RangerBeastMaster {
         if (level >= 3) {
             const rangersCompanionHtml = `
                 <p>
+                    You gain a beast companion that accompanies you on your adventures and is trained to fight alongside you.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            tempFeatures.push(character.getFeatureCard(`${RangerBeastMaster.name}-rangers-companion`, "Ranger's Companion", rangersCompanionHtml));
+            const rangersCompanionSupplementHtml = `
+                <p>
                     You gain a beast companion that accompanies you on your adventures and is trained to fight alongside you. Choose a beast that is no larger than Medium and that has a challenge rating of 1/4 or lower (Player's Handbook Appendix D presents statistics for the hawk, mastiff, and panther as examples). Add your proficiency bonus to the beast’s AC, attack rolls, and damage rolls, as well as to any saving throws and skills it is proficient in. Its hit point maximum equals its normal maximum or four times your ranger level, whichever is higher. Like any creature, the beast can spend Hit Dice during a short rest.
                 </p>
                 <p>
@@ -49,7 +58,10 @@ export class RangerBeastMaster {
                     If the beast dies, you can obtain another one by spending 8 hours magically bonding with another beast that isn’t hostile to you, either the same type of beast as before or a different one.
                 </p>
             `;
-            tempFeatures.push(character.getFeatureCard(`${RangerBeastMaster.name}-rangers-companion`, "Ranger's Companion", rangersCompanionHtml));
+            const rangersCompanionSupplement = character.getFeatureCard(
+                `${RangerBeastMaster.name}-rangers-companion-supplement`, "Ranger's Companion", rangersCompanionSupplementHtml);
+            rangersCompanionSupplement.isSupplement = true;
+            tempFeatures.push(rangersCompanionSupplement);
         }
 
         // Exceptional Training

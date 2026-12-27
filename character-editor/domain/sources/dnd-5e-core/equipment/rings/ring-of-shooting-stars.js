@@ -33,10 +33,23 @@ export class RingOfShootingStars {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
+            const content = `
+                <p>
+                    While wearing this ring in dim light or darkness, you can cast Dancing Lights and Light from the ring at will. Casting either spell from the ring requires an action.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
             const ringOfShootingStars = character.getFeatureCard(
-                RingOfShootingStars.name, RingOfShootingStars.title, RingOfShootingStars.#content);
-            RingOfShootingStars.useInfo = { reset: "next-dawn", uses: 6 };
+                RingOfShootingStars.name, RingOfShootingStars.title, content);
+            ringOfShootingStars.useInfo = { reset: "next-dawn", uses: 6 };
             tempFeatures.push(ringOfShootingStars);
+
+            const supplement = character.getFeatureCard(
+                RingOfShootingStars.name, RingOfShootingStars.title, RingOfShootingStars.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

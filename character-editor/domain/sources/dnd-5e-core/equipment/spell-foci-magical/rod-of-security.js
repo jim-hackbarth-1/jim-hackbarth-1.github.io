@@ -42,7 +42,9 @@ export class RodOfSecurity {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            tempFeatures.push(character.getFeatureCard(RodOfSecurity.name, RodOfSecurity.title, RodOfSecurity.#content));
+            const supplement = character.getFeatureCard(RodOfSecurity.name, RodOfSecurity.title, RodOfSecurity.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

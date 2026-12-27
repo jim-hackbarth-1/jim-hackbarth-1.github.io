@@ -88,10 +88,12 @@ export class RodOfLordlyMight {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            tempFeatures.push(character.getFeatureCard(RodOfLordlyMight.name, RodOfLordlyMight.title, RodOfLordlyMight.#content));
-
             const item = character.equipment[inventoryIndex];
             tempFeatures.push(character.getWeaponAttackCard(inventoryIndex, item));
+
+            const supplement = character.getFeatureCard(RodOfLordlyMight.name, RodOfLordlyMight.title, RodOfLordlyMight.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

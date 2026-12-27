@@ -116,12 +116,26 @@ export class StaffOfTheWoodlands {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            const staffOfTheWoodlands = character.getFeatureCard(StaffOfTheWoodlands.name, StaffOfTheWoodlands.title, StaffOfTheWoodlands.#content);
+            const content = `
+                <p>
+                    This staff can be wielded as a magic quarterstaff that grants a +2 bonus to attack and damage rolls made with it. While holding it, you have a +2 bonus to spell attack rolls.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            const staffOfTheWoodlands = character.getFeatureCard(
+                StaffOfTheWoodlands.name, StaffOfTheWoodlands.title, content);
             staffOfTheWoodlands.useInfo = { reset: "next-dawn", uses: 10 };
             tempFeatures.push(staffOfTheWoodlands);
 
             const item = character.equipment[inventoryIndex];
             tempFeatures.push(character.getWeaponAttackCard(inventoryIndex, item));
+
+            const supplement = character.getFeatureCard(
+                StaffOfTheWoodlands.name, StaffOfTheWoodlands.title, StaffOfTheWoodlands.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

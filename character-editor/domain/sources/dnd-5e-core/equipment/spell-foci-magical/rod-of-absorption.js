@@ -43,7 +43,9 @@ export class RodOfAbsorption {
         const tempFeatures = [];
         const isEquipped = character.equipment[inventoryIndex].isEquipped;
         if (isEquipped) {
-            tempFeatures.push(character.getFeatureCard(RodOfAbsorption.name, RodOfAbsorption.title, RodOfAbsorption.#content));
+            const supplement = character.getFeatureCard(RodOfAbsorption.name, RodOfAbsorption.title, RodOfAbsorption.#content);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = `equipment-${inventoryIndex}`;

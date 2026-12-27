@@ -171,6 +171,9 @@ class PrintViewModel {
 
         // spell cards
         this.#updateSpellCards(character, features);
+
+        // supplemental material cards
+        this.#updateSupplementalMaterial(character, features);
     }
 
     #updateClasses(character) {
@@ -336,7 +339,7 @@ class PrintViewModel {
         for (const attackRow of attackRows) {
             attackRow.remove();
         }
-        const allAttackCards = features.filter(f => f.cardType == "attack-card");
+        const allAttackCards = features.filter(f => f.cardType == "attack-card" && !f.isSupplement);
         let attackCards = [];
         for (const card of allAttackCards) {
             let attackDescription = "";
@@ -398,7 +401,7 @@ class PrintViewModel {
         this.#kitElement.querySelector("#features-col-2").innerHTML = `<div id="features-col-2-placeholder"></div>`;
         this.#kitElement.querySelector("#features-col-3").innerHTML = `<div id="features-col-3-placeholder"></div>`;
         this.#kitElement.querySelector("#features-col-3-placeholder").outerHTML = this.#getEquipmentCardHtml(character);
-        const allFeatureCards = features.filter(f => f.cardType == "feature-card");
+        const allFeatureCards = features.filter(f => f.cardType == "feature-card" && !f.isSupplement);
         let featureCards = [];
         for (const card of allFeatureCards) {
             card.uniqueCheck = `${card.title ?? ""}+${card.cardSource ?? ""}`;
@@ -425,7 +428,7 @@ class PrintViewModel {
     }
 
     #updateSpellCards(character, features) {
-        let spellCards = features.filter(f => f.cardType == "spell-card");
+        let spellCards = features.filter(f => f.cardType == "spell-card" && !f.isSupplement);
         for (const card of spellCards) {
             card.sortField = `${card.level}-${card.title}`;
         }
@@ -458,6 +461,71 @@ class PrintViewModel {
                 break;
             }
         }
+    }
+
+    #updateSupplementalMaterial(character, features) {
+        const allCards = features.filter(f => f.isSupplement);
+        let cards = [];
+        for (const card of allCards) {
+            card.uniqueCheck = `${card.title ?? ""}+${card.cardSource ?? ""}`;
+            if (!cards.some(fc => fc.uniqueCheck == card.uniqueCheck)) {
+                cards.push(card);
+            }
+        }
+        cards = Utilities.sort(cards, "title");
+        let html = "";
+        for (const card of cards) {
+            let cardSourceClass = "";
+            if (["race", "subRace"].includes(card.sourcePropertyName)) {
+                cardSourceClass = "race-card";
+            }
+            if (card.sourcePropertyName.endsWith("-feat")) {
+                cardSourceClass = "feat-card";
+            }
+            if (card.sourcePropertyName == "background") {
+                cardSourceClass = "background-card";
+            }
+            if (card.sourcePropertyName.startsWith("equipment-")) {
+                cardSourceClass = "equipment-card";
+            }
+            if (card.sourcePropertyName == "spell") {
+                cardSourceClass = "spell-card"
+            }
+            let sourceHtml = "";
+            if (card.cardSource) {
+                sourceHtml = `<div class="feature-card-source">Source: ${card.cardSource}</div>`
+            }
+            html+= `
+            <div class="card feature-card ${cardSourceClass}">
+                <div class="corner top-left">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100">
+                        <path d=" M 0,0 l 100,0 a 100 100 0 0 0 -100 100 z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3>${card.title}</h3>
+                    <hr />
+                    ${sourceHtml}
+                    <div class="content">              
+                        ${card.html}
+                    </div>
+                </div>
+                <div class="corner bottom-right">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100">
+                        <path d=" M 100,0 a 100 100 0 0 1 -100 100 l 100,0 z"></path>
+                    </svg>
+                </div>
+            </div>
+        `;
+        }
+        const titleElement = this.#kitElement.querySelector("#supplemental-materials-title-row");
+        if (html) {
+            titleElement.classList.remove("hidden");
+        }
+        else {
+            titleElement.classList.add("hidden");
+        }
+        this.#kitElement.querySelector("#supplemental-materials-container-row").innerHTML = html;
     }
 
     #getModifiers(character, target, numeric) {

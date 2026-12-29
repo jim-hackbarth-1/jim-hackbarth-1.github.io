@@ -17,7 +17,22 @@ export class Teleport {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Teleport, Teleport.#content));
+        const content = `
+            <p>
+                This spell instantly transports you and up to eight willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(Teleport, content));
+
+        const supplement = character.getSpellCard(Teleport.name, Teleport.#content);
+        supplement.name = `spell-supplement-${Teleport.name}`;
+        supplement.title = Teleport.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Teleport.name;
@@ -31,63 +46,63 @@ export class Teleport {
         </p>
         <p>
             The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The DM rolls d100 and consults the table.
-            <table>
-            <tr>
-                <th>Familiarity</th>
-                <th>Mishap</th>
-                <th>Similar Area</th>
-                <th>Off Target</th>
-                <th>On Target</th>
-            </tr>
-            <tr>
-                <td>Permanent circle</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>01-100</td>
-            </tr>
-            <tr>
-                <td>Associated object</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>01-100</td>
-            </tr>
-            <tr>
-                <td>Very familiar</td>
-                <td>01-05</td>
-                <td>06-13</td>
-                <td>14-24</td>
-                <td>25-100</td>
-            </tr>
-            <tr>
-                <td>Seen casually</td>
-                <td>01-33</td>
-                <td>34-43</td>
-                <td>44-53</td>
-                <td>54-100</td>
-            </tr>
-            <tr>
-                <td>Viewed once</td>
-                <td>01-43</td>
-                <td>44-53</td>
-                <td>54-73</td>
-                <td>74-100</td>
-            </tr>
-            <tr>
-                <td>Description</td>
-                <td>01-43</td>
-                <td>44-53</td>
-                <td>54-73</td>
-                <td>74-100</td>
-            </tr>
-            <tr>
-                <td>False destination</td>
-                <td>01-50</td>
-                <td>51-100</td>
-                <td>—</td>
-                <td>—</td>
-            </tr>
+            <table style="width:100%;">
+                <tr>
+                    <th>Familiarity</th>
+                    <th>Mishap</th>
+                    <th>Similar Area</th>
+                    <th>Off Target</th>
+                    <th>On Target</th>
+                </tr>
+                <tr>
+                    <td>Permanent circle</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>01-100</td>
+                </tr>
+                <tr>
+                    <td>Associated object</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>01-100</td>
+                </tr>
+                <tr>
+                    <td>Very familiar</td>
+                    <td>01-05</td>
+                    <td>06-13</td>
+                    <td>14-24</td>
+                    <td>25-100</td>
+                </tr>
+                <tr>
+                    <td>Seen casually</td>
+                    <td>01-33</td>
+                    <td>34-43</td>
+                    <td>44-53</td>
+                    <td>54-100</td>
+                </tr>
+                <tr>
+                    <td>Viewed once</td>
+                    <td>01-43</td>
+                    <td>44-53</td>
+                    <td>54-73</td>
+                    <td>74-100</td>
+                </tr>
+                <tr>
+                    <td>Description</td>
+                    <td>01-43</td>
+                    <td>44-53</td>
+                    <td>54-73</td>
+                    <td>74-100</td>
+                </tr>
+                <tr>
+                    <td>False destination</td>
+                    <td>01-50</td>
+                    <td>51-100</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
             </table>
         </p>
         <p>

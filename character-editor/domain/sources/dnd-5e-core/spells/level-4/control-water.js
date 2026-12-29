@@ -17,7 +17,22 @@ export class ControlWater {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(ControlWater, ControlWater.#content));
+        const content = `
+            <p>
+                Until the spell ends, you control any freestanding water inside an area you choose that is a cube up to 100 feet on a side. 
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(ControlWater, content));
+
+        const supplement = character.getSpellCard(ControlWater.name, ControlWater.#content);
+        supplement.name = `spell-supplement-${ControlWater.name}`;
+        supplement.title = ControlWater.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = ControlWater.name

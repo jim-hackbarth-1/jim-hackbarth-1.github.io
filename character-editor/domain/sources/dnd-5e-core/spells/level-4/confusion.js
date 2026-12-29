@@ -17,8 +17,23 @@ export class Confusion {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                This spell assaults and twists creatures’ minds, spawning delusions and provoking uncontrolled actions.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(Confusion, Confusion.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(Confusion, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(Confusion.name, Confusion.#content);
+        supplement.name = `spell-supplement-${Confusion.name}`;
+        supplement.title = Confusion.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Confusion.name

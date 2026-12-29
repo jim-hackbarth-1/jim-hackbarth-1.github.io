@@ -17,7 +17,22 @@ export class AnimateDead {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(AnimateDead, AnimateDead.#content));
+        const content = `
+            <p>
+                This spell creates an undead servant.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(AnimateDead, content));
+
+        const supplement = character.getSpellCard(AnimateDead.name, AnimateDead.#content);
+        supplement.name = `spell-supplement-${AnimateDead.name}`;
+        supplement.title = AnimateDead.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = AnimateDead.name

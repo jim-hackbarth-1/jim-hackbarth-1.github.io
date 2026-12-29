@@ -17,7 +17,22 @@ export class PlanarAlly {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(PlanarAlly, PlanarAlly.#content));
+        const content = `
+            <p>
+                You beseech an otherworldly entity for aid. The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(PlanarAlly, content));
+
+        const supplement = character.getSpellCard(PlanarAlly.name, PlanarAlly.#content);
+        supplement.name = `spell-supplement-${PlanarAlly.name}`;
+        supplement.title = PlanarAlly.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = PlanarAlly.name;

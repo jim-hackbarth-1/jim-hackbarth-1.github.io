@@ -17,8 +17,23 @@ export class MassSuggestion {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You suggest a course of activity (limited to a sentence or two) and magically influence up to twelve creatures of your choice that you can see within range and that can hear and understand you.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(MassSuggestion, MassSuggestion.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(MassSuggestion, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(MassSuggestion.name, MassSuggestion.#content);
+        supplement.name = `spell-supplement-${MassSuggestion.name}`;
+        supplement.title = MassSuggestion.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = MassSuggestion.name

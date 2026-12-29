@@ -17,7 +17,22 @@ export class GlyphOfWarding {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(GlyphOfWarding, GlyphOfWarding.#content));
+        const content = `
+            <p>
+                When you cast this spell, you inscribe a glyph that creates a magical effect triggered by other creatures, either upon a surface (such as a table or a section of floor or wall) or within an object that can be closed (such as a book, a scroll, or a treasure chest) to conceal the glyph. 
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(GlyphOfWarding, content));
+
+        const supplement = character.getSpellCard(GlyphOfWarding.name, GlyphOfWarding.#content);
+        supplement.name = `spell-supplement-${GlyphOfWarding.name}`;
+        supplement.title = GlyphOfWarding.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = GlyphOfWarding.name;

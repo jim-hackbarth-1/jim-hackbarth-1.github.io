@@ -17,8 +17,23 @@ export class DominateBeast {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You attempt to beguile a beast that you can see within range. It must succeed on a Wisdom saving throw or be charmed by you for the duration.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(DominateBeast, DominateBeast.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(DominateBeast, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(DominateBeast.name, DominateBeast.#content);
+        supplement.name = `spell-supplement-${DominateBeast.name}`;
+        supplement.title = DominateBeast.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = DominateBeast.name

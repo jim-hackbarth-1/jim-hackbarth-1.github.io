@@ -17,7 +17,22 @@ export class Etherealness {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Etherealness, Etherealness.#content));
+        const content = `
+            <p>
+                You step into the border regions of the Ethereal Plane, in the area where it overlaps with your current plane. You remain in the Border Ethereal for the duration or until you use your action to dismiss the spell.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(Etherealness, content));
+
+        const supplement = character.getSpellCard(Etherealness.name, Etherealness.#content);
+        supplement.name = `spell-supplement-${Etherealness.name}`;
+        supplement.title = Etherealness.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Etherealness.name

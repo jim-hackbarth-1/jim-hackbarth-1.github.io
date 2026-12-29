@@ -17,8 +17,23 @@ export class Hallow {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You touch a point and infuse an area around it with holy (or unholy) power. The area can have a radius up to 60 feet, and the spell fails if the radius includes an area already under the effect a hallow spell.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "charisma" });
-        tempFeatures.push(character.getSpellCard(Hallow, Hallow.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(Hallow, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(Hallow.name, Hallow.#content);
+        supplement.name = `spell-supplement-${Hallow.name}`;
+        supplement.title = Hallow.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Hallow.name;

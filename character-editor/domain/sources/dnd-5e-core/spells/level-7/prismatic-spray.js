@@ -17,8 +17,23 @@ export class PrismaticSpray {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                Eight multicolored rays of light flash from your hand. Each ray is a different color and has a different power and purpose. Each creature in a 60-foot cone must make a Dexterity saving throw. For each target, roll a d8 to determine which color ray affects it.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "dexterity" });
-        tempFeatures.push(character.getSpellCard(PrismaticSpray, PrismaticSpray.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(PrismaticSpray, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(PrismaticSpray.name, PrismaticSpray.#content);
+        supplement.name = `spell-supplement-${PrismaticSpray.name}`;
+        supplement.title = PrismaticSpray.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = PrismaticSpray.name

@@ -17,7 +17,22 @@ export class GuardsAndWards {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(GuardsAndWards, GuardsAndWards.#content));
+        const content = `
+            <p>
+                You create a ward that protects up to 2,500 square feet of floor space.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(GuardsAndWards, content));
+
+        const supplement = character.getSpellCard(GuardsAndWards.name, GuardsAndWards.#content);
+        supplement.name = `spell-supplement-${GuardsAndWards.name}`;
+        supplement.title = GuardsAndWards.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = GuardsAndWards.name;

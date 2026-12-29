@@ -17,8 +17,23 @@ export class DetectThoughts {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                For the duration, you can read the thoughts of certain creatures.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(DetectThoughts, DetectThoughts.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(DetectThoughts, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(DetectThoughts.name, DetectThoughts.#content);
+        supplement.name = `spell-supplement-${DetectThoughts.name}`;
+        supplement.title = DetectThoughts.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = DetectThoughts.name;

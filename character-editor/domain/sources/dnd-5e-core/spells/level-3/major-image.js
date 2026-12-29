@@ -17,7 +17,22 @@ export class MajorImage {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(MajorImage, MajorImage.#content));
+        const content = `
+            <p>
+                You create the image of an object, a creature, or some other visible phenomenon that is no larger than a 20-foot cube. The image appears at a spot that you can see within range and lasts for the duration. 
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(MajorImage, content));
+
+        const supplement = character.getSpellCard(MajorImage.name, MajorImage.#content);
+        supplement.name = `spell-supplement-${MajorImage.name}`;
+        supplement.title = MajorImage.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = MajorImage.name;

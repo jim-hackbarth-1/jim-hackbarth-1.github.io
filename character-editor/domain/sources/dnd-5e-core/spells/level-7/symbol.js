@@ -17,8 +17,23 @@ export class Symbol {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                When you cast this spell, you inscribe a harmful glyph either on a surface (such as a section of floor, a wall, or a table) or within an object that can be closed to conceal the glyph (such as a book, a scroll, or a treasure chest).
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc" });
-        tempFeatures.push(character.getSpellCard(Symbol, Symbol.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(Symbol, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(Symbol.name, Symbol.#content);
+        supplement.name = `spell-supplement-${Symbol.name}`;
+        supplement.title = Symbol.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Symbol.name

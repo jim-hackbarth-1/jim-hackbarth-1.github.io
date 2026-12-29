@@ -17,8 +17,23 @@ export class Dream {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                This spell shapes a creature’s dreams. Choose a creature known to you as the target of this spell.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(Dream, Dream.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(Dream, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(Dream.name, Dream.#content);
+        supplement.name = `spell-supplement-${Dream.name}`;
+        supplement.title = Dream.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Dream.name;

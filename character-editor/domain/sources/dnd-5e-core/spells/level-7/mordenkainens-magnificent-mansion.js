@@ -17,7 +17,22 @@ export class MordenkainensMagnificentMansion {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(MordenkainensMagnificentMansion, MordenkainensMagnificentMansion.#content));
+        const content = `
+            <p>
+                You conjure an extradimensional dwelling in range that lasts for the duration. You choose where its one entrance is located. The entrance shimmers faintly and is 5 feet wide and 10 feet tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the portal remains open.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(MordenkainensMagnificentMansion, content));
+
+        const supplement = character.getSpellCard(MordenkainensMagnificentMansion.name, MordenkainensMagnificentMansion.#content);
+        supplement.name = `spell-supplement-${MordenkainensMagnificentMansion.name}`;
+        supplement.title = MordenkainensMagnificentMansion.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = MordenkainensMagnificentMansion.name;

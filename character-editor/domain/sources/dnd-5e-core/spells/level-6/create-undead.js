@@ -17,7 +17,22 @@ export class CreateUndead {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(CreateUndead, CreateUndead.#content));
+        const content = `
+            <p>
+                You can cast this spell only at night. Choose up to three corpses of Medium or Small humanoids within range. Each corpse becomes a ghoul under your control.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(CreateUndead, content));
+
+        const supplement = character.getSpellCard(CreateUndead.name, CreateUndead.#content);
+        supplement.name = `spell-supplement-${CreateUndead.name}`;
+        supplement.title = CreateUndead.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = CreateUndead.name;

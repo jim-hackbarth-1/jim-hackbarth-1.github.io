@@ -17,8 +17,23 @@ export class ModifyMemory {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You attempt to reshape another creature’s memories.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(ModifyMemory, ModifyMemory.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(ModifyMemory, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(ModifyMemory.name, ModifyMemory.#content);
+        supplement.name = `spell-supplement-${ModifyMemory.name}`;
+        supplement.title = ModifyMemory.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = ModifyMemory.name

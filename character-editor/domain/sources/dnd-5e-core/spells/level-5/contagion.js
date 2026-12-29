@@ -17,15 +17,30 @@ export class Contagion {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                Your touch inflicts disease. Make a melee spell attack against a creature within your reach. On a hit, the target is poisoned.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo(
             { target: "to-hit", applyAbilityModifierToDamage: false, notes: ["On a hit the target is poisoned"] });
-        const contagion = character.getSpellCard(Contagion, Contagion.#content, characterSpellClasses, attackInfo);
+        const contagion = character.getSpellCard(Contagion, content, characterSpellClasses, attackInfo);
         const saveInfo = character.getAttackInfo({ target: "dc", saveAbility: "constitution" });
-        const tempCard = character.getSpellCard(Contagion, Contagion.#content, characterSpellClasses, saveInfo);
+        const tempCard = character.getSpellCard(Contagion, content, characterSpellClasses, saveInfo);
         for (const attack of tempCard.attacks) {
             contagion.attacks.push(attack);
         }
         tempFeatures.push(contagion);
+
+        const supplement = character.getSpellCard(Contagion.name, Contagion.#content);
+        supplement.name = `spell-supplement-${Contagion.name}`;
+        supplement.title = Contagion.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Contagion.name

@@ -17,8 +17,23 @@ export class PlanarBinding {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                With this spell, you attempt to bind a celestial, an elemental, a fey, or a fiend to your service.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "charisma" });
-        tempFeatures.push(character.getSpellCard(PlanarBinding, PlanarBinding.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(PlanarBinding, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(PlanarBinding.name, PlanarBinding.#content);
+        supplement.name = `spell-supplement-${PlanarBinding.name}`;
+        supplement.title = PlanarBinding.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = PlanarBinding.name;

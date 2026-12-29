@@ -17,7 +17,22 @@ export class AnimateObjects {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(AnimateObjects, AnimateObjects.#content));
+        const content = `
+            <p>
+                Objects come to life at your command. Choose up to ten nonmagical objects within range that are not being worn or carried.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(AnimateObjects, content));
+
+        const supplement = character.getSpellCard(AnimateObjects.name, AnimateObjects.#content);
+        supplement.name = `spell-supplement-${AnimateObjects.name}`;
+        supplement.title = AnimateObjects.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = AnimateObjects.name;

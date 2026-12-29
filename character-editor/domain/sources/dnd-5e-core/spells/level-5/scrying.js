@@ -17,7 +17,22 @@ export class Scrying {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Scrying, Scrying.#content));
+        const content = `
+            <p>
+                You can see and hear a particular creature you choose that is on the same plane of existence as you.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(Scrying, content));
+
+        const supplement = character.getSpellCard(Scrying.name, Scrying.#content);
+        supplement.name = `spell-supplement-${Scrying.name}`;
+        supplement.title = Scrying.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Scrying.name
@@ -30,44 +45,48 @@ export class Scrying {
             You can see and hear a particular creature you choose that is on the same plane of existence as you. The target must make a Wisdom saving throw, which is modified by how well you know the target and the sort of physical connection you have to it. If a target knows you’re casting this spell, it can fail the saving throw voluntarily if it wants to be observed.
         </p>
         <p>
-            <table>
-                <tr>
-                    <th>Knowledge</th>
-                    <th>Save Modifier</th>
-                </tr>
-                <tr>
-                    <td>Secondhand (you have heard of the target)</td>
-                    <td>+5</td>
-                </tr>
-                <tr>
-                    <td>Firsthand (you have met the target)</td>
-                    <td>+0</td>
-                </tr>
-                <tr>
-                    <td>Familiar (you know the target well)</td>
-                    <td>-5</td>
-                </tr>
-            </table>
-        </p>
-        <p>
-            <table
-                <tr>
-                    <th>Connection</th>
-                    <th>Save Modifier</th>
-                </tr>
-                <tr>
-                    <td>Likeness or picture</td>
-                    <td>-2</td>
-                </tr>
-                <tr>
-                    <td>Possession or garment</td>
-                    <td>-4</td>
-                </tr>
-                <tr>
-                    <td>Body part, lock of hair, bit of nail, or the like</td>
-                    <td>-10</td>
-                </tr>
-            </table>
+            <div style="display:flex;gap:10px;">
+                <div style="flex:1;">
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Knowledge</th>
+                            <th>Save Modifier</th>
+                        </tr>
+                        <tr>
+                            <td>Secondhand (you have heard of the target)</td>
+                            <td>+5</td>
+                        </tr>
+                        <tr>
+                            <td>Firsthand (you have met the target)</td>
+                            <td>+0</td>
+                        </tr>
+                        <tr>
+                            <td>Familiar (you know the target well)</td>
+                            <td>-5</td>
+                        </tr>
+                    </table>
+                </div>
+                <div style="flex:1;">
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Connection</th>
+                            <th>Save Modifier</th>
+                        </tr>
+                        <tr>
+                            <td>Likeness or picture</td>
+                            <td>-2</td>
+                        </tr>
+                        <tr>
+                            <td>Possession or garment</td>
+                            <td>-4</td>
+                        </tr>
+                        <tr>
+                            <td>Body part, lock of hair, bit of nail, or the like</td>
+                            <td>-10</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
         </p>
         <p>
             On a successful save, the target isn’t affected, and you can’t use this spell against it again for 24 hours.

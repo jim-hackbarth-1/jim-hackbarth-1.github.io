@@ -17,7 +17,22 @@ export class WallOfStone {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(WallOfStone, WallOfStone.#content));
+        const content = `
+            <p>
+                A nonmagical wall of solid stone springs into existence at a point you choose within range.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(WallOfStone, content));
+
+        const supplement = character.getSpellCard(WallOfStone.name, WallOfStone.#content);
+        supplement.name = `spell-supplement-${WallOfStone.name}`;
+        supplement.title = WallOfStone.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = WallOfStone.name;

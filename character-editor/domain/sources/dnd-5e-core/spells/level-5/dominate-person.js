@@ -17,8 +17,23 @@ export class DominatePerson {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You attempt to beguile a humanoid that you can see within range. It must succeed on a Wisdom saving throw or be charmed by you for the duration.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "wisdom" });
-        tempFeatures.push(character.getSpellCard(DominatePerson, DominatePerson.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(DominatePerson, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(DominatePerson.name, DominatePerson.#content);
+        supplement.name = `spell-supplement-${DominatePerson.name}`;
+        supplement.title = DominatePerson.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = DominatePerson.name

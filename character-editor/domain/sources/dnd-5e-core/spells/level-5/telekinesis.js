@@ -17,7 +17,22 @@ export class Telekinesis {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
-        tempFeatures.push(character.getSpellCard(Telekinesis, Telekinesis.#content));
+        const content = `
+            <p>
+                You gain the ability to move or manipulate creatures or objects by thought.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
+        tempFeatures.push(character.getSpellCard(Telekinesis, content));
+
+        const supplement = character.getSpellCard(Telekinesis.name, Telekinesis.#content);
+        supplement.name = `spell-supplement-${Telekinesis.name}`;
+        supplement.title = Telekinesis.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = Telekinesis.name

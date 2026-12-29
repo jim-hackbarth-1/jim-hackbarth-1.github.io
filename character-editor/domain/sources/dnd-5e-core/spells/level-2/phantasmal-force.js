@@ -17,8 +17,23 @@ export class PhantasmalForce {
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
+        const content = `
+            <p>
+                You craft an illusion that takes root in the mind of a creature that you can see within range.
+            </p>
+            <p>
+                (Additional details under Supplemental Materials.)
+            </p>
+        `;
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "intelligence" });
-        tempFeatures.push(character.getSpellCard(PhantasmalForce, PhantasmalForce.#content, characterSpellClasses, attackInfo));
+        tempFeatures.push(character.getSpellCard(PhantasmalForce, content, characterSpellClasses, attackInfo));
+
+        const supplement = character.getSpellCard(PhantasmalForce.name, PhantasmalForce.#content);
+        supplement.name = `spell-supplement-${PhantasmalForce.name}`;
+        supplement.title = PhantasmalForce.title;
+        supplement.isSupplement = true;
+        tempFeatures.push(supplement);
+
         for (const feature of tempFeatures) {
             feature.sourcePropertyName = "spell";
             feature.sourcePropertyValue = PhantasmalForce.name;

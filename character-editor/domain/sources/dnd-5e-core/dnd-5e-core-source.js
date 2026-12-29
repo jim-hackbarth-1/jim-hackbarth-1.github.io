@@ -832,8 +832,24 @@ import { Symbol } from "./spells/level-7/symbol.js";
 import { Teleport } from "./spells/level-7/teleport.js";
 
 // spells - level 8
+import { AnimalShapes } from "./spells/level-8/animal-shapes.js";
+import { AntimagicField } from "./spells/level-8/antimagic-field.js";
+import { AntipathySympathy } from "./spells/level-8/antipathy-sympathy.js";
+import { Clone } from "./spells/level-8/clone.js";
 import { ControlWeather } from "./spells/level-8/control-weather.js";
+import { Demiplane } from "./spells/level-8/demiplane.js";
 import { DominateMonster } from "./spells/level-8/dominate-monster.js";
+import { Earthquake } from "./spells/level-8/earthquake.js";
+import { Feeblemind } from "./spells/level-8/feeblemind.js";
+import { Glibness } from "./spells/level-8/glibness.js";
+import { HolyAura } from "./spells/level-8/holy-aura.js";
+import { IncendiaryCloud } from "./spells/level-8/incendiary-cloud.js";
+import { Maze } from "./spells/level-8/maze.js";
+import { MindBlank } from "./spells/level-8/mind-blank.js";
+import { PowerWordStun } from "./spells/level-8/power-word-stun.js";
+import { Sunburst } from "./spells/level-8/sunburst.js";
+import { Telepathy } from "./spells/level-8/telepathy.js";
+import { Tsunami } from "./spells/level-8/tsunami.js";
 
 // spells - level 9
 import { AstralProjection } from "./spells/level-9/astral-projection.js";
@@ -1299,7 +1315,10 @@ export class DnD5ESource {
         ReverseGravity, Sequester, Simulacrum, Symbol, Teleport, 
 
         // level 8
-        ControlWeather, DominateMonster,
+        AnimalShapes, AntimagicField, AntipathySympathy, Clone, ControlWeather,
+        Demiplane, DominateMonster, Earthquake, Feeblemind, Glibness,
+        HolyAura, IncendiaryCloud, Maze, MindBlank, PowerWordStun,
+        Sunburst, Telepathy, Tsunami, 
 
         // level 9
         AstralProjection, Wish

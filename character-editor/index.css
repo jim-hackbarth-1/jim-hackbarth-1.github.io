@@ -25,7 +25,7 @@
 
 :scope {
     --font-family: "IM Fell DW Pica SC", Arial, sans-serif;
-    --editor-view-default-width: 260px;
+    --editor-view-default-width: 500px;
 }
 
 body {

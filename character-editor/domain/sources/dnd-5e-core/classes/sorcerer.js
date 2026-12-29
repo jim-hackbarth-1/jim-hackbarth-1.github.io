@@ -215,6 +215,21 @@ export class Sorcerer {
         // Sorcery Points
         if (level >= 2) {
             const sorceryPointsHtml = `
+                <p>
+                    You tap into a deep wellspring of magic within yourself. This wellspring is represented by sorcery points, which allow you to create a variety of magical effects.
+                </p>
+                <p>
+                    You have ${level} sorcery points and you regain all spent sorcery points when you finish a long rest.
+                </p>
+                <p>
+                    (Additional details under Supplemental Materials.)
+                </p>
+            `;
+            const sorceryPoints = character.getFeatureCard(`${Sorcerer.name}-sorcery-points`, "Sorcery Points", sorceryPointsHtml);
+            sorceryPoints.useInfo = { reset: "short-rest", uses: level };
+            tempFeatures.push(sorceryPoints);
+
+            const supplementHtml = `
                 <h4>Font of magic</h4>
                 <p>
                     You tap into a deep wellspring of magic within yourself. This wellspring is represented by sorcery points, which allow you to create a variety of magical effects.
@@ -237,7 +252,7 @@ export class Sorcerer {
                     <table>
                         <caption>Creating Spell Slots</caption>
                         <tr>
-                            <th>Spell Slot Level</th>
+                            <th class="no-wrap">Spell Slot Level</th>
                             <th>Sorcery Point Cost</th>
                         </tr>
                         <tr>
@@ -266,9 +281,9 @@ export class Sorcerer {
                     Converting a Spell Slot to Sorcery Points. As a bonus action on your turn, you can expend one spell slot and gain a number of sorcery points equal to the slot’s level.
                 </p>
             `;
-            const sorceryPoints = character.getFeatureCard(`${Sorcerer.name}-sorcery-points`, "Sorcery Points", sorceryPointsHtml);
-            sorceryPoints.useInfo = { reset: "short-rest", uses: level };
-            tempFeatures.push(sorceryPoints);
+            const supplement = character.getFeatureCard(`${Sorcerer.name}-sorcery-points-supplement`, "Sorcery Points", supplementHtml);
+            supplement.isSupplement = true;
+            tempFeatures.push(supplement);
         }
 
         // Metamagic

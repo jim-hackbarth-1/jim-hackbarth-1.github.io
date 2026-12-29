@@ -17,7 +17,7 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        min-width: 250px;
+        min-width: 350px;
     }
 
     .summary {
@@ -181,6 +181,7 @@
 
     .item-name {
         font-weight: bold;
+        white-space: wrap;
     }
 
     .item-properties {
@@ -241,6 +242,12 @@
         color: saddlebrown;
         font-size: small;
         margin-top:0;
+    }
+
+    @container (min-width: 1200px) {
+        .item-name {
+            white-space: nowrap;
+        }
     }
 
 }

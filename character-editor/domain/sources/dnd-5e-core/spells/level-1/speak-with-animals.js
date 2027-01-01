@@ -13,7 +13,7 @@ export class SpeakWithAnimals {
     static get range() { return "Self"; }
     static get components() { return "V, S"; }
     static get duration() { return "10 minutes"; }
-    static get html() { return DnD5ESource.getSpellHtml(SpeakWithAnimals.#content); }
+    static get html() { return DnD5ESource.getSpellHtml(SpeakWithAnimals, SpeakWithAnimals.#content); }
 
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];

@@ -13,6 +13,8 @@ export class FleshToStone {
     static get range() { return "60 feet"; }
     static get components() { return "V, S, M (a pinch of lime, water, and earth)"; }
     static get duration() { return "Concentration, up to 1 minute"; }
+    static get html() { return DnD5ESource.getSpellHtml(FleshToStone, FleshToStone.#content); }
+
     static applyFeatures(features, character, characterSpellClasses) {
         const tempFeatures = [];
         const attackInfo = character.getAttackInfo({ target: "dc", saveAbility: "constitution" });

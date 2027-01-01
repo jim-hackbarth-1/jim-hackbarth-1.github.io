@@ -780,9 +780,6 @@ export class SorcererChanneler {
 
     static #getReplacedArtOptions(arts, selectionInfo, level) {
         const options = [];
-        const currentSelections = selectionInfo
-            .filter(i => i.replacedLevel == level)
-            .map(i => ({ value: i.value, text: i.text }));
         for (const art of arts) {
             const selection = selectionInfo.find(i => i.value == art.name);
             if (selection && selection.selectedLevel < level) {

@@ -335,6 +335,11 @@ export class FeatureUtilities {
                             continue;
                         }
                     }
+                    if (condition.name == "spell-name") {
+                        if (!conditionValues.includes(spell?.name)) {
+                            continue;
+                        }
+                    }
                     conditionsMet = true;
                 }
             }

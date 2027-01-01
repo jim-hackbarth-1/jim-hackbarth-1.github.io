@@ -104,7 +104,12 @@ export class SelectionUtilities {
     getSpellSelectionOptions(character, level, classIndex, selectionName, sources, cantripCount, spellCount, maxSpellLevel) {
         const className = character.classes[classIndex].value;
         let spells = [...sources.find(s => s.name == "spells").options];
-        spells = spells.filter(s => s.classes.includes(className));
+        let expandedSpellList = [];
+        const expandedSpellListModifier = character.modifiers.find(m => m.target == "expanded-spell-list");
+        if (expandedSpellListModifier) {
+            expandedSpellList = expandedSpellListModifier.value.split(",");
+        }
+        spells = spells.filter(s => s.classes.includes(className) || expandedSpellList.includes(s.name));
         const selectionSource = selectionName.replace(`${className}-level-${level}-`, "");
         if (selectionSource == "cantrips") {
             spells = spells.filter(s => Number(s.level) == 0);
